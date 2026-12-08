@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terbi Chemistry — From Atoms To Everything</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Proper subscript and superscript sizing across all chemical formulas */
+    sub, sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    sup { top: -0.48em; }
+    sub { bottom: -0.24em; }
+
+    /* Dreamy Cosmic Nebula Background */
+    body {
+      background-color: #090b16;
+      background-image:
+        radial-gradient(circle at 15% 18%, rgba(99, 102, 241, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(168, 85, 247, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 50% 82%, rgba(14, 165, 233, 0.12) 0%, transparent 50%),
+        linear-gradient(180deg, #090b16 0%, #0d1024 50%, #090b16 100%);
+      background-attachment: fixed;
+    }
+
+    /* Hero Dreamy Violet-Indigo Banner */
+    .dreamy-hero-card {
+      background: linear-gradient(135deg, #241663 0%, #442288 48%, #1b285c 100%);
+      box-shadow: 0 20px 60px -15px rgba(76, 29, 149, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Subtle floating nebula orbs & twinkling star particles */
+    @keyframes floatNebula {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(16px, -12px) scale(1.08); }
+    }
+    @keyframes twinkleStar {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .nebula-orb {
+      animation: floatNebula 9s ease-in-out infinite;
+    }
+    .star-spark {
+      position: absolute;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 8px #38bdf8, 0 0 14px #c084fc;
+      animation: twinkleStar 3.6s ease-in-out infinite;
+    }
+
+    /* Luminous Dreamy Gradient Text */
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .slogan-gradient {
+      background: linear-gradient(90deg, #67e8f9, #818cf8, #e879f9, #38bdf8, #67e8f9);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 7s ease infinite;
+    }
+
+    /* Slide-in / float slogan pill motion */
+    @keyframes sloganSlide {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .slogan-slide-1 {
+      animation: sloganSlide 4.2s ease-in-out infinite;
+    }
+    .slogan-slide-2 {
+      animation: sloganSlide 4.2s ease-in-out infinite 1.2s;
+    }
+
+    /* Typewriter cursor */
+    @keyframes blinkCaret {
+      0%, 100% { border-color: transparent; }
+      50% { border-color: #67e8f9; }
+    }
+    .typewriter-cursor {
+      border-right: 2.5px solid #67e8f9;
+      padding-right: 5px;
+      animation: blinkCaret 0.75s step-end infinite;
+    }
+
+    /* Atom Orbital Animation */
+    @keyframes spinOrbit1 {
+      from { transform: rotateX(68deg) rotateY(-24deg) rotateZ(0deg); }
+      to   { transform: rotateX(68deg) rotateY(-24deg) rotateZ(360deg); }
+    }
+    @keyframes spinOrbit2 {
+      from { transform: rotateX(68deg) rotateY(36deg) rotateZ(0deg); }
+      to   { transform: rotateX(68deg) rotateY(36deg) rotateZ(360deg); }
+    }
+    @keyframes spinOrbit3 {
+      from { transform: rotateX(68deg) rotateY(96deg) rotateZ(0deg); }
+      to   { transform: rotateX(68deg) rotateY(96deg) rotateZ(360deg); }
+    }
+    @keyframes pulseNucleusText {
+      0%, 100% { transform: scale(1); text-shadow: 0 0 18px rgba(103, 232, 249, 0.85), 0 0 36px rgba(192, 132, 252, 0.65); }
+      50% { transform: scale(1.07); text-shadow: 0 0 28px rgba(255, 255, 255, 0.95), 0 0 48px rgba(232, 121, 249, 0.85); }
+    }
+
+    .atom-stage {
+      perspective: 900px;
+      transform-style: preserve-3d;
+    }
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(103, 232, 249, 0.45);
+      box-shadow: inset 0 0 12px rgba(103, 232, 249, 0.15);
+      transform-style: preserve-3d;
+    }
+    .orbit-1 { animation: spinOrbit1 6.5s linear infinite; }
+    .orbit-2 { animation: spinOrbit2 8.5s linear infinite; border-color: rgba(192, 132, 252, 0.5); }
+    .orbit-3 { animation: spinOrbit3 10.5s linear infinite; border-color: rgba(244, 114, 182, 0.45); }
+
+    .electron-dot {
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      border-radius: 9999px;
+      background: #67e8f9;
+      box-shadow: 0 0 12px #22d3ee, 0 0 22px #67e8f9;
+    }
+    .orbit-2 .electron-dot {
+      background: #d8b4fe;
+      box-shadow: 0 0 12px #c084fc, 0 0 22px #e879f9;
+    }
+    .orbit-3 .electron-dot {
+      background: #f9a8d4;
+      box-shadow: 0 0 12px #f472b6, 0 0 22px #fb7185;
+    }
+    .nucleus-text {
+      animation: pulseNucleusText 3s ease-in-out infinite;
+    }
+
+    /* Glassmorphic Dark Card */
+    .cosmic-glass {
+      background: rgba(19, 23, 45, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-color: rgba(99, 102, 241, 0.26);
+    }
+
+    /* Periodic Table Grid (18 columns) */
+    .ptable-grid {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(54px, 1fr));
+      gap: 4px;
+    }
+    .el-cell {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease, border-color 0.15s ease;
+    }
+    .el-cell:hover {
+      transform: translateY(-2px) scale(1.07);
+      z-index: 20;
+      box-shadow: 0 0 18px rgba(129, 140, 248, 0.55);
+    }
+    .el-cell.active-el {
+      outline: 2px solid #67e8f9;
+      transform: scale(1.06);
+      z-index: 25;
+      box-shadow: 0 0 22px rgba(103, 232, 249, 0.65);
+    }
+    .el-dimmed {
+      opacity: 0.2 !important;
+    }
+
+    /* Luminous Dark Mystic Category Colors for Periodic Table */
+    .cat-alkali         { background: rgba(159, 18, 57, 0.34);  border-color: rgba(251, 113, 133, 0.45); color: #ffe4e6; }
+    .cat-alkaline       { background: rgba(154, 52, 18, 0.34);  border-color: rgba(251, 146, 60, 0.45);  color: #ffedd5; }
+    .cat-transition     { background: rgba(133, 77, 14, 0.32);  border-color: rgba(250, 204, 21, 0.42);  color: #fef9c3; }
+    .cat-post-trans     { background: rgba(7, 89, 133, 0.36);   border-color: rgba(56, 189, 248, 0.45);  color: #e0f2fe; }
+    .cat-metalloid      { background: rgba(17, 94, 89, 0.38);   border-color: rgba(45, 212, 191, 0.45);  color: #ccfbf1; }
+    .cat-nonmetal       { background: rgba(22, 101, 52, 0.36);  border-color: rgba(74, 222, 128, 0.45);  color: #dcfce7; }
+    .cat-halogen        { background: rgba(63, 98, 18, 0.36);   border-color: rgba(163, 230, 53, 0.45);  color: #ecfccb; }
+    .cat-noble          { background: rgba(91, 33, 182, 0.38);  border-color: rgba(192, 132, 252, 0.5);  color: #f3e8ff; }
+    .cat-lanthanide     { background: rgba(131, 24, 67, 0.36);  border-color: rgba(244, 114, 182, 0.48); color: #fce7f3; }
+    .cat-actinide       { background: rgba(136, 19, 55, 0.36);  border-color: rgba(253, 164, 175, 0.45); color: #ffe4e6; }
+    .cat-unknown        { background: rgba(51, 65, 85, 0.42);   border-color: rgba(148, 163, 184, 0.4);  color: #e2e8f0; }
+
+    /* Virtual Test Tube Bubbles & Precipitate Animations */
+    @keyframes bubbleRise {
+      0% { transform: translateY(0) scale(0.7); opacity: 0.9; }
+      100% { transform: translateY(-135px) scale(1.25); opacity: 0; }
+    }
+    .gas-bubble {
+      position: absolute;
+      bottom: 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(103, 232, 249, 0.7);
+      animation: bubbleRise 1.6s ease-in infinite;
+    }
+
+    @keyframes fuming {
+      0% { transform: translateY(0) scale(1); opacity: 0.75; }
+      100% { transform: translateY(-45px) scale(1.6); opacity: 0; }
+    }
+    .vapor-puff {
+      animation: fuming 2.2s ease-out infinite;
+    }
+
+    /* Custom Cosmic Scrollbar */
+    ::-webkit-scrollbar { height: 7px; width: 7px; }
+    ::-webkit-scrollbar-track { background: #0d1024; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb { background: #312e81; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4f46e5; }
+  </style>
+</head>
+<body class="text-slate-100 antialiased selection:bg-indigo-500/40 selection:text-cyan-200 min-h-screen">
+
+  <!-- ==================== HERO SECTION & BRAND HEADER ==================== -->
+  <header class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-2">
+    <!-- Top Mini Bar with Author Badge "Terbi" -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
+      <div class="inline-flex items-center gap-2.5 bg-[#13172d]/90 backdrop-blur-md border border-indigo-400/30 shadow-[0_0_20px_rgba(99,102,241,0.2)] px-3.5 py-1.5 rounded-full">
+        <span class="text-sm font-extrabold tracking-wide text-white">Tb</span>
+        <span class="text-indigo-400/50">|</span>
+        <span class="text-xs font-medium text-indigo-200/85">Tác giả: <strong class="text-white">Terbi</strong></span>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs text-indigo-200/80 font-medium bg-[#13172d]/80 px-3.5 py-1.5 rounded-full border border-indigo-400/25">
+        <span>🌌 Thế Giới Hóa Học Kỳ Thú</span>
+        <span class="hidden sm:inline text-indigo-400/50">•</span>
+        <span class="hidden sm:inline">Chuẩn IUPAC &amp; Tiếng Việt</span>
+      </div>
+    </div>
+
+    <!-- Dreamy Violet-Indigo Nebula Hero Banner -->
+    <div class="dreamy-hero-card relative overflow-hidden rounded-3xl border border-indigo-300/25 p-6 sm:p-8 lg:p-10">
+      <!-- Ambient Nebula Glows -->
+      <div class="nebula-orb pointer-events-none absolute -top-20 -left-16 w-72 h-72 rounded-full bg-cyan-400/20 blur-3xl"></div>
+      <div class="nebula-orb pointer-events-none absolute -bottom-24 right-10 w-80 h-80 rounded-full bg-fuchsia-500/25 blur-3xl" style="animation-delay: 3s;"></div>
+
+      <!-- Twinkling Star Dust -->
+      <span class="star-spark w-1.5 h-1.5 top-8 left-1/4" style="animation-delay: 0.2s;"></span>
+      <span class="star-spark w-2 h-2 top-14 right-1/3" style="animation-delay: 1.1s;"></span>
+      <span class="star-spark w-1 h-1 bottom-12 left-1/3" style="animation-delay: 2.0s;"></span>
+      <span class="star-spark w-1.5 h-1.5 bottom-10 right-16" style="animation-delay: 0.7s;"></span>
+      <span class="star-spark w-1 h-1 top-1/2 left-12" style="animation-delay: 1.6s;"></span>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left & Center: Slogan Pills + Typewriter Title -->
+        <div class="lg:col-span-8 space-y-5 text-center lg:text-left">
+          <!-- Two Glowing Slogan Pills (Matching Reference Aesthetic) -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+            <span class="slogan-slide-1 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase bg-cyan-500/20 text-cyan-200 border border-cyan-300/40 shadow-[0_0_20px_rgba(34,211,238,0.28)] backdrop-blur-sm">
+              ✨ FROM ATOMS TO EVERYTHING
+            </span>
+            <span class="slogan-slide-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-300/40 shadow-[0_0_20px_rgba(232,121,249,0.28)] backdrop-blur-sm">
+              ⚛️ FROM ATOMS TO EVERYONE
+            </span>
+          </div>
+
+          <!-- Typewriter Main Headline -->
+          <div class="space-y-2">
+            <h1 id="typewriterText" class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight slogan-gradient typewriter-cursor leading-tight min-h-[44px] sm:min-h-[54px]">
+              Nơi chia sẻ những điều thú vị của hoá học
+            </h1>
+            <p class="text-sm sm:text-base text-indigo-100/85 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Tra cứu bảng tuần hoàn trực quan, hệ thống kết tủa và các phức chất quan trọng, thế giới polymer đa dạng — đặc biệt là phòng thí nghiệm ảo tương tác cùng lời giải đáp thú vị cho những hiện tượng hoá học quanh ta.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Animated 3D-style Bohr Atom with clean white Tb center -->
+        <div class="lg:col-span-4 flex flex-col items-center justify-center">
+          <div class="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center atom-stage">
+            <div class="orbit-ring orbit-1"><span class="electron-dot"></span></div>
+            <div class="orbit-ring orbit-2"><span class="electron-dot"></span></div>
+            <div class="orbit-ring orbit-3"><span class="electron-dot"></span></div>
+            <span class="nucleus-text relative z-10 text-3xl sm:text-4xl font-extrabold tracking-wider text-white select-none">Tb</span>
+          </div>
+          <span class="text-[11px] font-medium text-indigo-200/75 mt-1">Terbium • Quỹ đạo electron động</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs Bar (Glassmorphic Dark, Clean Labels Without Counts) -->
+    <nav class="mt-4">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1.5" id="mainNavTabs">
+        <button data-tab="tab-periodic" class="nav-tab active-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-[0_0_20px_rgba(56,189,248,0.35)] transition flex items-center gap-2">
+          <span>⚛️</span> Bảng Tuần Hoàn
+        </button>
+        <button data-tab="tab-precipitates" class="nav-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#13172d]/85 text-indigo-100 hover:bg-indigo-900/50 border border-indigo-400/25 transition flex items-center gap-2">
+          <span>🧪</span> Kết Tủa Phổ Biến
+        </button>
+        <button data-tab="tab-complexes" onclick="switchTab('tab-complexes')" class="nav-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#13172d]/85 text-indigo-100 hover:bg-indigo-900/50 border border-indigo-400/25 transition flex items-center gap-2">
+          <span>💠</span> Phức Chất Quan Trọng
+        </button>
+        <button data-tab="tab-polymers" class="nav-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#13172d]/85 text-indigo-100 hover:bg-indigo-900/50 border border-indigo-400/25 transition flex items-center gap-2">
+          <span>🧬</span> Polymer: Nhựa, Tơ, Cao Su
+        </button>
+        <button data-tab="tab-virtuallab" class="nav-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#13172d]/85 text-indigo-100 hover:bg-indigo-900/50 border border-indigo-400/25 transition flex items-center gap-2">
+          <span>🔬</span> Thí Nghiệm Ảo &amp; Game
+        </button>
+        <button data-tab="tab-everyday" class="nav-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#13172d]/85 text-indigo-100 hover:bg-indigo-900/50 border border-indigo-400/25 transition flex items-center gap-2">
+          <span>🌍</span> Hiện Tượng Quanh Ta
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ============================================================
+         TAB 1: PERIODIC TABLE (ALL ELEMENTS + FEATURED CENTER CARD)
+         ============================================================ -->
+    <section id="tab-periodic" class="tab-panel space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Periodic Table of Elements <span class="block text-sm font-normal text-indigo-200/75">Bảng tuần hoàn các nguyên tố hóa học chuẩn IUPAC</span></h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="elementSearch" type="text" placeholder="Tìm nguyên tố (VD: Iron, Sắt, Fe, 26)..." class="px-3.5 py-2 text-sm bg-[#13172d]/90 text-white placeholder-indigo-300/45 border border-indigo-400/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-400 w-64" />
+          <button onclick="resetCategoryFilter()" class="px-3.5 py-2 text-xs font-semibold bg-indigo-900/60 hover:bg-indigo-800/70 text-cyan-200 border border-indigo-400/30 rounded-xl transition">Hiện tất cả</button>
+        </div>
+      </div>
+
+      <!-- Scrollable Periodic Table Wrapper -->
+      <div class="cosmic-glass p-4 sm:p-6 rounded-3xl border shadow-xl overflow-x-auto">
+        <div id="periodicTableContainer" class="ptable-grid min-w-[1060px] relative">
+          <!-- Center Featured Element Detail Box (Columns 3 to 12, Rows 1 to 3) -->
+          <div id="featuredElementCard" style="grid-column: 3 / 13; grid-row: 1 / 4;" class="m-1 rounded-2xl p-4 sm:p-5 border transition-colors duration-200 flex flex-col sm:flex-row items-center justify-between gap-4 cat-nonmetal shadow-inner backdrop-blur-md">
+            <!-- Left Symbol & Names -->
+            <div class="flex items-center gap-4">
+              <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#090b16]/65 backdrop-blur border border-white/20 flex flex-col items-center justify-center shadow-md shrink-0">
+                <span id="featZ" class="text-xs font-bold opacity-80">6</span>
+                <span id="featSym" class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-none my-0.5">C</span>
+                <span id="featEnName" class="text-xs font-bold truncate max-w-[96px]">Carbon</span>
+                <span id="featViName" class="text-[10px] opacity-80 truncate max-w-[96px]">Cacbon</span>
+              </div>
+
+              <div class="space-y-1 text-xs sm:text-sm">
+                <div class="flex items-baseline gap-2">
+                  <span class="opacity-75">Nguyên tử khối:</span>
+                  <strong id="featMass" class="font-mono text-base">12.011 u</strong>
+                </div>
+                <div class="flex items-baseline gap-2">
+                  <span class="opacity-75">Cấu hình electron:</span>
+                  <strong id="featConfig" class="font-mono">[He] 2s<sup>2</sup> 2p<sup>2</sup></strong>
+                </div>
+                <div class="flex items-baseline gap-2">
+                  <span class="opacity-75">Phân loại:</span>
+                  <strong id="featCatLabel">Phi kim đa nguyên tử</strong>
+                </div>
+                <div class="flex items-baseline gap-2">
+                  <span class="opacity-75">Độ âm điện (Pauling):</span>
+                  <strong id="featElectro" class="font-mono">2.55</strong>
+                </div>
+                <p id="featNote" class="text-[11px] opacity-90 pt-0.5 italic">Nguyên tố nền tảng của mọi hợp chất hữu cơ và sự sống.</p>
+              </div>
+            </div>
+
+            <!-- Right Mini Bohr Shell Diagram -->
+            <div class="hidden md:flex flex-col items-center justify-center pr-2 shrink-0">
+              <div id="miniBohrCanvas" class="w-28 h-28 flex items-center justify-center"></div>
+              <span id="featShellsText" class="text-[10px] font-mono opacity-85 mt-1">Lớp e: 2, 4</span>
+            </div>
+          </div>
+
+          <!-- Elements injected via JS -->
+        </div>
+
+        <!-- Lanthanide & Actinide Sub-grid -->
+        <div class="mt-5 pt-4 border-t border-indigo-400/20 min-w-[1060px]">
+          <p class="text-xs text-indigo-200/75 mb-2 font-medium">Hàng 9 và 10 hiển thị họ Lanthanide (57–71) và họ Actinide (89–103). Bấm hoặc di chuột vào ô bất kỳ để xem chi tiết.</p>
+          <div id="fBlockContainer" class="ptable-grid"></div>
+        </div>
+
+        <!-- Category Legend Filter Bar -->
+        <div class="mt-6 pt-4 border-t border-indigo-400/20">
+          <p class="text-xs font-semibold text-indigo-200/70 uppercase tracking-wider mb-2.5">Chú thích phân loại (Bấm để lọc nhóm nguyên tố):</p>
+          <div id="categoryLegend" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 2: COMMON PRECIPITATES
+         ============================================================ -->
+    <section id="tab-precipitates" class="tab-panel hidden space-y-6">
+      <div class="cosmic-glass p-5 sm:p-6 rounded-3xl border shadow-lg space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white">Common Precipitates in Chemistry <span class="block text-sm font-normal text-indigo-200/75">Tổng hợp các chất kết tủa phổ biến: Độ tan, Phản ứng tạo thành &amp; Cách hòa tan</span></h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="precipSearch" type="text" placeholder="Tìm kết tủa (VD: AgCl, BaSO4, đỏ nâu, trắng)..." class="px-3.5 py-2 text-sm bg-[#090b16]/80 text-white placeholder-indigo-300/45 border border-indigo-400/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-400 w-64" />
+            <select id="precipSolubilityFilter" class="px-3 py-2 text-sm bg-[#090b16]/80 text-indigo-100 border border-indigo-400/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-400">
+              <option value="all">Tất cả độ tan</option>
+              <option value="Không tan">Không tan trong nước</option>
+              <option value="Ít tan">Ít tan trong nước</option>
+              <option value="Lưỡng tính">Kết tủa lưỡng tính</option>
+            </select>
+          </div>
+        </div>
+        <div id="precipCountBadge" class="text-xs font-semibold text-cyan-200 bg-cyan-500/15 border border-cyan-400/30 inline-block px-3 py-1 rounded-full">Tra cứu theo tên, màu sắc hoặc tính chất tan</div>
+      </div>
+
+      <div id="precipitatesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ============================================================
+         TAB 3: COORDINATION COMPLEXES
+         ============================================================ -->
+    <section id="tab-complexes" class="tab-panel hidden space-y-6">
+      <div class="cosmic-glass p-5 sm:p-6 rounded-3xl border shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Coordination Complexes <span class="block text-sm font-normal text-indigo-200/75">Các phức chất quan trọng trong hóa học vô cơ, phân tích và sinh học kèm phản ứng tạo thành</span></h2>
+        </div>
+        <input id="complexSearch" type="text" placeholder="Tìm phức chất (VD: Tollens, Cu, Fe, xanh thẫm)..." class="px-3.5 py-2 text-sm bg-[#090b16]/80 text-white placeholder-indigo-300/45 border border-indigo-400/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-400 w-full md:w-72" />
+      </div>
+
+      <div id="complexesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ============================================================
+         TAB 4: POLYMERS (PLASTICS, FIBERS, RUBBERS)
+         ============================================================ -->
+    <section id="tab-polymers" class="tab-panel hidden space-y-6">
+      <div class="cosmic-glass p-5 sm:p-6 rounded-3xl border shadow-lg space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white">Polymers: Plastics, Fibers &amp; Rubbers <span class="block text-sm font-normal text-indigo-200/75">Thế giới Polymer đa dạng (Chất dẻo, Tơ sợi, Cao su) và phương trình điều chế đầy đủ</span></h2>
+          </div>
+          <div class="flex flex-wrap gap-2" id="polymerFilterBtns">
+            <button data-ptype="all" class="poly-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Tất cả</button>
+            <button data-ptype="Plastic" class="poly-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#090b16]/75 text-indigo-200 border border-indigo-400/25 hover:bg-indigo-900/50">Chất dẻo / Nhựa</button>
+            <button data-ptype="Fiber" class="poly-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#090b16]/75 text-indigo-200 border border-indigo-400/25 hover:bg-indigo-900/50">Tơ hóa học</button>
+            <button data-ptype="Rubber" class="poly-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#090b16]/75 text-indigo-200 border border-indigo-400/25 hover:bg-indigo-900/50">Cao su</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="polymersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ============================================================
+         TAB 5: VIRTUAL CHEMISTRY LAB & CHEM-GRID MINI-GAME
+         ============================================================ -->
+    <section id="tab-virtuallab" class="tab-panel hidden space-y-8">
+      <!-- PART A: CHEM-GRID PUZZLE MINI-GAME -->
+      <div class="cosmic-glass p-5 sm:p-6 rounded-3xl border shadow-lg">
+        <div class="flex flex-col lg:flex-row gap-6 items-start">
+          <!-- Game Board -->
+          <div class="w-full lg:w-7/12 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-cyan-200 bg-cyan-500/20 border border-cyan-400/30 px-2.5 py-1 rounded-full">Mini-Game Vừa Chơi Vừa Học</span>
+                <h3 class="text-xl font-bold text-white mt-1.5">Chem-Grid: Xếp Gạch Nối Ô Thu Thập Hóa Chất</h3>
+                <p class="text-xs text-indigo-200/75">Bấm chọn các ô liền kề (ngang, dọc, chéo) để ghép thành công thức hóa học hợp lệ và mở khóa hóa chất vào kho!</p>
+              </div>
+              <div class="flex items-center gap-3 bg-[#090b16]/80 px-4 py-2 rounded-2xl border border-indigo-400/30">
+                <div class="text-center">
+                  <div class="text-[10px] uppercase text-indigo-300/70 font-bold">Điểm</div>
+                  <div id="gameScore" class="text-lg font-extrabold text-cyan-300 font-mono">0</div>
+                </div>
+                <div class="h-7 w-px bg-indigo-400/25"></div>
+                <button onclick="initChemGrid()" class="text-xs font-semibold px-3 py-1.5 bg-indigo-900/60 hover:bg-indigo-800/70 border border-indigo-400/30 rounded-xl text-indigo-100 transition">🔄 Đổi bảng</button>
+              </div>
+            </div>
+
+            <!-- Selected Chain Preview -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-[#090b16]/75 p-3 rounded-2xl border border-indigo-400/25">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-indigo-300/80">Chuỗi đang chọn:</span>
+                <span id="selectedTileChain" class="font-mono font-bold text-base text-cyan-300 min-h-[24px]">—</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="clearTileSelection()" class="px-3 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-indigo-200 rounded-xl">Xóa chọn</button>
+                <button onclick="submitTileChain()" class="px-4 py-1.5 text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:opacity-95 text-white rounded-xl shadow-md">Ghép chất ✨</button>
+              </div>
+            </div>
+
+            <div id="gameFeedback" class="text-xs font-semibold text-indigo-200/80 min-h-[20px]">Gợi ý: Thử nối Na + OH, H + Cl, Cu + SO<sub>4</sub>, Ag + NO<sub>3</sub>, Ba + Cl<sub>2</sub>...</div>
+
+            <!-- 5x5 Tile Grid -->
+            <div id="chemTileGrid" class="grid grid-cols-5 gap-2.5 max-w-md mx-auto sm:mx-0"></div>
+          </div>
+
+          <!-- Target Recipes & Unlocked Inventory -->
+          <div class="w-full lg:w-5/12 bg-[#090b16]/75 p-4 sm:p-5 rounded-2xl border border-indigo-400/25 space-y-4">
+            <div>
+              <h4 class="text-sm font-bold text-white flex items-center justify-between">
+                <span>🎯 Công thức mục tiêu trên bảng</span>
+                <span id="unlockedCountBadge" class="text-xs font-mono text-cyan-300">Bộ sưu tập</span>
+              </h4>
+              <p class="text-xs text-indigo-200/70 mt-0.5">Ghép các ô trên lưới để thu thập đủ bộ hóa chất!</p>
+            </div>
+            <div id="targetRecipesList" class="grid grid-cols-2 gap-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART B: VIRTUAL CHEMISTRY LAB (EXPERIMENTS) -->
+      <div class="cosmic-glass p-5 sm:p-6 rounded-3xl border shadow-lg space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-indigo-400/20 pb-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white">Virtual Chemistry Laboratory <span class="block text-sm font-normal text-indigo-200/75">Phòng thí nghiệm ảo mô phỏng các phản ứng hóa học trực quan</span></h2>
+          </div>
+          <span class="text-xs font-semibold bg-fuchsia-500/20 text-fuchsia-200 px-3 py-1.5 rounded-full border border-fuchsia-400/30">Chọn thí nghiệm hoặc tự phối trộn hóa chất</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Preset Experiments List -->
+          <div class="lg:col-span-5 space-y-3">
+            <label class="text-xs font-bold uppercase tracking-wider text-indigo-300/80">Danh sách thí nghiệm tiêu biểu:</label>
+            <div id="experimentPresetList" class="max-h-[430px] overflow-y-auto pr-1 space-y-2"></div>
+          </div>
+
+          <!-- Center/Right: Interactive Test Tube & Reaction Details -->
+          <div class="lg:col-span-7 bg-[#090b16]/75 p-5 rounded-2xl border border-indigo-400/25 space-y-5">
+            <!-- Custom Mixer Controls -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end bg-[#13172d]/90 p-3.5 rounded-xl border border-indigo-400/25">
+              <div>
+                <label class="block text-[11px] font-semibold text-indigo-200/80 mb-1">Hóa chất 1</label>
+                <select id="reagent1Select" class="w-full text-xs font-medium bg-[#090b16] text-white border border-indigo-400/30 rounded-lg px-2.5 py-2"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-indigo-200/80 mb-1">Hóa chất 2</label>
+                <select id="reagent2Select" class="w-full text-xs font-medium bg-[#090b16] text-white border border-indigo-400/30 rounded-lg px-2.5 py-2"></select>
+              </div>
+              <button onclick="runCustomMix()" class="w-full py-2 px-3 bg-gradient-to-r from-cyan-500 to-indigo-600 hover:opacity-95 text-white text-xs font-bold rounded-lg shadow-md transition">
+                ⚗️ Tiến hành phản ứng
+              </button>
+            </div>
+
+            <!-- Visual Test Tube Stage + Observation -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+              <!-- Animated Test Tube -->
+              <div class="sm:col-span-4 flex flex-col items-center justify-center py-4 bg-[#13172d]/90 rounded-2xl border border-indigo-400/25 relative overflow-hidden">
+                <!-- Vapor / Smoke Container -->
+                <div id="tubeVaporLayer" class="h-8 flex items-center justify-center gap-1"></div>
+
+                <!-- Glass Tube -->
+                <div class="relative w-20 h-44 border-x-4 border-b-4 border-indigo-300/60 rounded-b-full bg-indigo-950/40 overflow-hidden shadow-[0_0_25px_rgba(99,102,241,0.2)] flex flex-col justify-end">
+                  <!-- Liquid Layer -->
+                  <div id="tubeLiquid" class="w-full h-28 transition-all duration-700 relative" style="background-color: #bae6fd;">
+                    <!-- Gas Bubbles Container -->
+                    <div id="tubeBubblesLayer" class="absolute inset-0 pointer-events-none"></div>
+                  </div>
+                  <!-- Precipitate Sediment Layer -->
+                  <div id="tubePrecipitate" class="w-full h-0 transition-all duration-1000" style="background-color: transparent;"></div>
+                </div>
+                <span class="text-[11px] font-semibold text-indigo-300/75 mt-2">Ống nghiệm mô phỏng</span>
+              </div>
+
+              <!-- Reaction Equation & Explanation -->
+              <div class="sm:col-span-8 space-y-3">
+                <div>
+                  <span id="expBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/30">Thí nghiệm #1</span>
+                  <h4 id="expTitle" class="text-lg font-bold text-white mt-1.5">Copper(II) Sulfate + Sodium Hydroxide</h4>
+                  <p id="expViSub" class="text-xs text-indigo-200/75">Đồng(II) sunfat tác dụng với Natri hiđroxit</p>
+                </div>
+
+                <div class="bg-[#13172d]/90 p-3.5 rounded-xl border border-indigo-400/25">
+                  <div class="text-[11px] font-semibold text-indigo-300/75 uppercase mb-1">Phương trình hóa học:</div>
+                  <div id="expEquation" class="font-mono text-sm sm:text-base font-bold text-cyan-300 leading-relaxed">
+                    CuSO<sub>4</sub> + 2NaOH → Cu(OH)<sub>2</sub>↓ + Na<sub>2</sub>SO<sub>4</sub>
+                  </div>
+                </div>
+
+                <div class="bg-[#13172d]/90 p-3.5 rounded-xl border border-indigo-400/25 space-y-1">
+                  <div class="text-[11px] font-semibold text-indigo-300/75 uppercase">Hiện tượng &amp; Giải thích:</div>
+                  <p id="expObservation" class="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">
+                    Xuất hiện kết tủa keo màu xanh lam đặc trưng của Copper(II) hydroxide (Cu(OH)<sub>2</sub>) lắng xuống đáy ống nghiệm, dung dịch nhạt màu xanh dần.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 6: EVERYDAY LIFE CHEMISTRY PHENOMENA
+         ============================================================ -->
+    <section id="tab-everyday" class="tab-panel hidden space-y-6">
+      <div class="cosmic-glass p-5 sm:p-6 rounded-3xl border shadow-lg space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white">Chemistry in Everyday Life <span class="block text-sm font-normal text-indigo-200/75">Lời giải đáp thú vị cho những hiện tượng hóa học trong môi trường, sức khỏe và đời sống</span></h2>
+          </div>
+          <div class="flex flex-wrap gap-2" id="lifeFilterBtns">
+            <button data-lcat="all" class="life-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Tất cả</button>
+            <button data-lcat="environment" class="life-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#090b16]/75 text-indigo-200 border border-indigo-400/25 hover:bg-indigo-900/50">🌱 Môi trường &amp; Đất đai</button>
+            <button data-lcat="health" class="life-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#090b16]/75 text-indigo-200 border border-indigo-400/25 hover:bg-indigo-900/50">🩺 Sức khỏe con người</button>
+            <button data-lcat="food" class="life-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#090b16]/75 text-indigo-200 border border-indigo-400/25 hover:bg-indigo-900/50">🍋 Ăn uống &amp; Thẩm mỹ</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="everydayGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-indigo-400/20 bg-[#090b16]/90 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-indigo-200/75">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white">Terbi Chemistry</span>
+        <span>•</span>
+        <span>From Atoms To Everything — From Atoms to Everyone</span>
+      </div>
+      <div>Thiết kế &amp; biên soạn nội dung bởi <strong class="text-cyan-300">Terbi</strong> • Nơi chia sẻ những điều thú vị của hoá học</div>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION DATA & LOGIC ==================== -->
+  <script>
+    /* ------------------------------------------------------------
+       1. TYPEWRITER EFFECT FOR BRAND SUBTITLE
+       ------------------------------------------------------------ */
+    (function initTypewriter() {
+      const phrases = [
+        "Nơi chia sẻ những điều thú vị của hoá học",
+        "Khám phá vẻ đẹp kỳ diệu từ từng nguyên tử...",
+        "Học Hóa trực quan, huyền bí và chuẩn xác cùng Terbi"
+      ];
+      const target = document.getElementById("typewriterText");
+      let pIdx = 0, cIdx = 0, deleting = false;
+
+      function tick() {
+        const current = phrases[pIdx];
+        if (!deleting) {
+          cIdx++;
+          target.textContent = current.slice(0, cIdx);
+          if (cIdx === current.length) {
+            deleting = true;
+            setTimeout(tick, 2200);
+            return;
+          }
+          setTimeout(tick, 52);
+        } else {
+          cIdx--;
+          target.textContent = current.slice(0, cIdx);
+          if (cIdx === 0) {
+            deleting = false;
+            pIdx = (pIdx + 1) % phrases.length;
+            setTimeout(tick, 350);
+            return;
+          }
+          setTimeout(tick, 28);
+        }
+      }
+      tick();
+    })();
+
+    /* ------------------------------------------------------------
+       2. NAVIGATION TAB CONTROLLER
+       ------------------------------------------------------------ */
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      const panel = document.getElementById(tabId);
+      if (panel) panel.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const target = btn.getAttribute("data-tab") || btn.getAttribute("data-tab-alt");
+        if (target === tabId) {
+          btn.className = "nav-tab active-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-[0_0_20px_rgba(56,189,248,0.35)] transition flex items-center gap-2";
+        } else {
+          btn.className = "nav-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#13172d]/85 text-indigo-100 hover:bg-indigo-900/50 border border-indigo-400/25 transition flex items-center gap-2";
+        }
+      });
+    }
+
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tabId = btn.getAttribute("data-tab") || btn.getAttribute("data-tab-alt");
+        if (tabId) switchTab(tabId);
+      });
+    });
+
+    /* ------------------------------------------------------------
+       3. PERIODIC TABLE DATA (ALL 118 ELEMENTS)
+       ------------------------------------------------------------ */
+    const CATEGORY_META = {
+      "alkali":      { label: "Kim loại kiềm", cls: "cat-alkali" },
+      "alkaline":    { label: "Kim loại kiềm thổ", cls: "cat-alkaline" },
+      "transition":  { label: "Kim loại chuyển tiếp", cls: "cat-transition" },
+      "post-trans":  { label: "Kim loại sau chuyển tiếp", cls: "cat-post-trans" },
+      "metalloid":   { label: "Á kim", cls: "cat-metalloid" },
+      "nonmetal":    { label: "Phi kim đa nguyên tử / Hai nguyên tử", cls: "cat-nonmetal" },
+      "halogen":     { label: "Nhóm Halogen", cls: "cat-halogen" },
+      "noble":       { label: "Khí hiếm", cls: "cat-noble" },
+      "lanthanide":  { label: "Họ Lanthanide", cls: "cat-lanthanide" },
+      "actinide":    { label: "Họ Actinide", cls: "cat-actinide" },
+      "unknown":     { label: "Chưa rõ / Siêu nặng", cls: "cat-unknown" }
+    };
+
+    // Format: [Z, Symbol, English, Vietnamese, Mass, Category, Row, Col, ConfigHTML, Electronegativity, Shells, Note]
+    const ELEMENTS = [
+      [1,"H","Hydrogen","Hiđro","1.008","nonmetal",1,1,"1s<sup>1</sup>","2.20","1","Nguyên tố nhẹ nhất và phổ biến nhất vũ trụ."],
+      [2,"He","Helium","Heli","4.0026","noble",1,18,"1s<sup>2</sup>","—","2","Khí hiếm nhẹ, không cháy, dùng bơm khinh khí cầu."],
+      [3,"Li","Lithium","Liti","6.94","alkali",2,1,"[He] 2s<sup>1</sup>","0.98","2, 1","Kim loại nhẹ nhất, lõi pin Lithium-ion."],
+      [4,"Be","Beryllium","Beri","9.0122","alkaline",2,2,"[He] 2s<sup>2</sup>","1.57","2, 2","Kim loại kiềm thổ nhẹ, dùng trong hợp kim hàng không."],
+      [5,"B","Boron","Bo","10.81","metalloid",2,13,"[He] 2s<sup>2</sup> 2p<sup>1</sup>","2.04","2, 3","Á kim quan trọng trong thủy tinh chịu nhiệt Borosilicate."],
+      [6,"C","Carbon","Cacbon","12.011","nonmetal",2,14,"[He] 2s<sup>2</sup> 2p<sup>2</sup>","2.55","2, 4","Nguyên tố nền tảng của mọi hợp chất hữu cơ và sự sống."],
+      [7,"N","Nitrogen","Nitơ","14.007","nonmetal",2,15,"[He] 2s<sup>2</sup> 2p<sup>3</sup>","3.04","2, 5","Chiếm ~78% thể tích không khí, thành phần của protein."],
+      [8,"O","Oxygen","Oxi","15.999","nonmetal",2,16,"[He] 2s<sup>2</sup> 2p<sup>4</sup>","3.44","2, 6","Duy trì sự hô hấp và sự cháy trên Trái Đất."],
+      [9,"F","Fluorine","Flo","18.998","halogen",2,17,"[He] 2s<sup>2</sup> 2p<sup>5</sup>","3.98","2, 7","Phi kim hoạt động mạnh nhất, độ âm điện lớn nhất."],
+      [10,"Ne","Neon","Neon","20.180","noble",2,18,"[He] 2s<sup>2</sup> 2p<sup>6</sup>","—","2, 8","Phát ánh sáng đỏ cam rực rỡ trong đèn quảng cáo."],
+      [11,"Na","Sodium","Natri","22.990","alkali",3,1,"[Ne] 3s<sup>1</sup>","0.93","2, 8, 1","Kim loại kiềm mềm, phản ứng mãnh liệt với nước."],
+      [12,"Mg","Magnesium","Magie","24.305","alkaline",3,2,"[Ne] 3s<sup>2</sup>","1.31","2, 8, 2","Cháy sáng chói lòa, có mặt trong diệp lục thực vật."],
+      [13,"Al","Aluminium","Nhôm","26.982","post-trans",3,13,"[Ne] 3s<sup>2</sup> 3p<sup>1</sup>","1.61","2, 8, 3","Kim loại phổ biến nhất vỏ Trái Đất, nhẹ và bền."],
+      [14,"Si","Silicon","Silic","28.085","metalloid",3,14,"[Ne] 3s<sup>2</sup> 3p<sup>2</sup>","1.90","2, 8, 4","Vật liệu bán dẫn cốt lõi của vi mạch điện tử."],
+      [15,"P","Phosphorus","Photpho","30.974","nonmetal",3,15,"[Ne] 3s<sup>2</sup> 3p<sup>3</sup>","2.19","2, 8, 5","Có trong DNA, ATP, xương và vỏ bao diêm."],
+      [16,"S","Sulfur","Lưu huỳnh","32.06","nonmetal",3,16,"[Ne] 3s<sup>2</sup> 3p<sup>4</sup>","2.58","2, 8, 6","Chất rắn màu vàng, nguyên liệu sản xuất H<sub>2</sub>SO<sub>4</sub>."],
+      [17,"Cl","Chlorine","Clo","35.45","halogen",3,17,"[Ne] 3s<sup>2</sup> 3p<sup>5</sup>","3.16","2, 8, 7","Khí màu vàng lục, dùng khử trùng nước và sản xuất PVC."],
+      [18,"Ar","Argon","Argon","39.948","noble",3,18,"[Ne] 3s<sup>2</sup> 3p<sup>6</sup>","—","2, 8, 8","Khí hiếm phổ biến nhất trong khí quyển (~0.93%)."],
+      [19,"K","Potassium","Kali","39.098","alkali",4,1,"[Ar] 4s<sup>1</sup>","0.82","2, 8, 8, 1","Nguyên tố dinh dưỡng thiết yếu cho thực vật và thần kinh."],
+      [20,"Ca","Calcium","Canxi","40.078","alkaline",4,2,"[Ar] 4s<sup>2</sup>","1.00","2, 8, 8, 2","Thành phần chính của xương, răng và đá vôi CaCO<sub>3</sub>."],
+      [21,"Sc","Scandium","Scandi","44.956","transition",4,3,"[Ar] 3d<sup>1</sup> 4s<sup>2</sup>","1.36","2, 8, 9, 2","Kim loại chuyển tiếp nhẹ dùng trong hợp kim hàng không."],
+      [22,"Ti","Titanium","Titan","47.867","transition",4,4,"[Ar] 3d<sup>2</sup> 4s<sup>2</sup>","1.54","2, 8, 10, 2","Siêu bền, chống ăn mòn, tương thích sinh học cấy ghép y tế."],
+      [23,"V","Vanadium","Vanadi","50.942","transition",4,5,"[Ar] 3d<sup>3</sup> 4s<sup>2</sup>","1.63","2, 8, 11, 2","Tăng độ cứng cho thép và làm xúc tác V<sub>2</sub>O<sub>5</sub>."],
+      [24,"Cr","Chromium","Crom","51.996","transition",4,6,"[Ar] 3d<sup>5</sup> 4s<sup>1</sup>","1.66","2, 8, 13, 1","Kim loại cứng nhất, tạo độ sáng bóng cho thép không gỉ."],
+      [25,"Mn","Manganese","Mangan","54.938","transition",4,7,"[Ar] 3d<sup>5</sup> 4s<sup>2</sup>","1.55","2, 8, 13, 2","Quan trọng trong luyện thép và thuốc tím KMnO<sub>4</sub>."],
+      [26,"Fe","Iron","Sắt","55.845","transition",4,8,"[Ar] 3d<sup>6</sup> 4s<sup>2</sup>","1.83","2, 8, 14, 2","Kim loại trụ cột của công nghiệp và hồng cầu Hemoglobin."],
+      [27,"Co","Cobalt","Coban","58.933","transition",4,9,"[Ar] 3d<sup>7</sup> 4s<sup>2</sup>","1.88","2, 8, 15, 2","Tạo sắc xanh coban cho gốm sứ và có trong Vitamin B12."],
+      [28,"Ni","Nickel","Niken","58.693","transition",4,10,"[Ar] 3d<sup>8</sup> 4s<sup>2</sup>","1.91","2, 8, 16, 2","Dùng mạ chống gỉ, làm tiền xu và xúc tác hiđro hóa."],
+      [29,"Cu","Copper","Đồng","63.546","transition",4,11,"[Ar] 3d<sup>10</sup> 4s<sup>1</sup>","1.90","2, 8, 18, 1","Màu đỏ cam, dẫn điện và dẫn nhiệt xuất sắc."],
+      [30,"Zn","Zinc","Kẽm","65.38","transition",4,12,"[Ar] 3d<sup>10</sup> 4s<sup>2</sup>","1.65","2, 8, 18, 2","Dùng mạ tôn chống gỉ và làm vỏ pin khô."],
+      [31,"Ga","Gallium","Gali","69.723","post-trans",4,13,"[Ar] 3d<sup>10</sup> 4s<sup>2</sup> 4p<sup>1</sup>","1.81","2, 8, 18, 3","Nóng chảy ngay trên lòng bàn tay (29.76°C)."],
+      [32,"Ge","Germanium","Gemani","72.630","metalloid",4,14,"[Ar] 3d<sup>10</sup> 4s<sup>2</sup> 4p<sup>2</sup>","2.01","2, 8, 18, 4","Á kim bán dẫn dùng trong cáp quang và hồng ngoại."],
+      [33,"As","Arsenic","Asen (Thạch tín)","74.922","metalloid",4,15,"[Ar] 3d<sup>10</sup> 4s<sup>2</sup> 4p<sup>3</sup>","2.18","2, 8, 18, 5","Á kim độc tính cao, dùng lượng vi lượng trong bán dẫn GaAs."],
+      [34,"Se","Selenium","Selen","78.971","nonmetal",4,16,"[Ar] 3d<sup>10</sup> 4s<sup>2</sup> 4p<sup>4</sup>","2.55","2, 8, 18, 6","Vi chất chống oxy hóa và tế bào quang điện."],
+      [35,"Br","Bromine","Brom","79.904","halogen",4,17,"[Ar] 3d<sup>10</sup> 4s<sup>2</sup> 4p<sup>5</sup>","2.96","2, 8, 18, 7","Phi kim duy nhất ở thể lỏng màu nâu đỏ ở điều kiện thường."],
+      [36,"Kr","Krypton","Kripton","83.798","noble",4,18,"[Ar] 3d<sup>10</sup> 4s<sup>2</sup> 4p<sup>6</sup>","3.00","2, 8, 18, 8","Dùng trong đèn flash tốc độ cao và laser."],
+      [37,"Rb","Rubidium","Rubidi","85.468","alkali",5,1,"[Kr] 5s<sup>1</sup>","0.82","2, 8, 18, 8, 1","Kim loại kiềm rất hoạt động, dùng trong đồng hồ nguyên tử."],
+      [38,"Sr","Strontium","Stronti","87.62","alkaline",5,2,"[Kr] 5s<sup>2</sup>","0.95","2, 8, 18, 8, 2","Tạo ngọn lửa màu đỏ son rực rỡ trong pháo hoa."],
+      [39,"Y","Yttrium","Ytri","88.906","transition",5,3,"[Kr] 4d<sup>1</sup> 5s<sup>2</sup>","1.22","2, 8, 18, 9, 2","Dùng trong đèn LED trắng và vật liệu siêu dẫn."],
+      [40,"Zr","Zirconium","Zirconi","91.224","transition",5,4,"[Kr] 4d<sup>2</sup> 5s<sup>2</sup>","1.33","2, 8, 18, 10, 2","Chịu nhiệt cực cao, dùng làm vỏ thanh nhiên liệu hạt nhân."],
+      [41,"Nb","Niobium","Niobi","92.906","transition",5,5,"[Kr] 4d<sup>4</sup> 5s<sup>1</sup>","1.60","2, 8, 18, 12, 1","Chế tạo nam châm siêu dẫn trong máy chụp MRI."],
+      [42,"Mo","Molybdenum","Molipđen","95.95","transition",5,6,"[Kr] 4d<sup>5</sup> 5s<sup>1</sup>","2.16","2, 8, 18, 13, 1","Tăng độ bền nhiệt cho thép và enzim cố định đạm."],
+      [43,"Tc","Technetium","Tecneti","[98]","transition",5,7,"[Kr] 4d<sup>5</sup> 5s<sup>2</sup>","1.90","2, 8, 18, 13, 2","Nguyên tố nhân tạo đầu tiên, đồng vị Tc-99m dùng trong y học."],
+      [44,"Ru","Ruthenium","Ruteni","101.07","transition",5,8,"[Kr] 4d<sup>7</sup> 5s<sup>1</sup>","2.20","2, 8, 18, 15, 1","Kim loại nhóm Bạch kim, dùng làm xúc tác hóa học."],
+      [45,"Rh","Rhodium","Rodi","102.91","transition",5,9,"[Kr] 4d<sup>8</sup> 5s<sup>1</sup>","2.28","2, 8, 18, 16, 1","Kim loại quý hiếm dùng trong bộ chuyển đổi xúc tác ô tô."],
+      [46,"Pd","Palladium","Paladi","106.42","transition",5,10,"[Kr] 4d<sup>10</sup>","2.20","2, 8, 18, 18","Hấp thụ lượng lớn khí H<sub>2</sub>, xúc tác phản ứng hữu cơ."],
+      [47,"Ag","Silver","Bạc","107.87","transition",5,11,"[Kr] 4d<sup>10</sup> 5s<sup>1</sup>","1.93","2, 8, 18, 18, 1","Kim loại dẫn điện và dẫn nhiệt tốt nhất."],
+      [48,"Cd","Cadmium","Cađimi","112.41","transition",5,12,"[Kr] 4d<sup>10</sup> 5s<sup>2</sup>","1.69","2, 8, 18, 18, 2","Dùng trong pin Ni-Cd và thanh điều khiển lò phản ứng."],
+      [49,"In","Indium","Inđi","114.82","post-trans",5,13,"[Kr] 4d<sup>10</sup> 5s<sup>2</sup> 5p<sup>1</sup>","1.78","2, 8, 18, 18, 3","Tạo lớp phủ dẫn điện trong suốt ITO trên màn hình cảm ứng."],
+      [50,"Sn","Tin","Thiếc","118.71","post-trans",5,14,"[Kr] 4d<sup>10</sup> 5s<sup>2</sup> 5p<sup>2</sup>","1.96","2, 8, 18, 18, 4","Dùng tráng hộp thực phẩm và hợp kim hàn điện tử."],
+      [51,"Sb","Antimony","Antimon","121.76","metalloid",5,15,"[Kr] 4d<sup>10</sup> 5s<sup>2</sup> 5p<sup>3</sup>","2.05","2, 8, 18, 18, 5","Dùng làm chất chống cháy và hợp kim ắc quy chì."],
+      [52,"Te","Tellurium","Telu","127.60","metalloid",5,16,"[Kr] 4d<sup>10</sup> 5s<sup>2</sup> 5p<sup>4</sup>","2.10","2, 8, 18, 18, 6","Dùng trong pin mặt trời CdTe và đĩa quang."],
+      [53,"I","Iodine","Iot","126.90","halogen",5,17,"[Kr] 4d<sup>10</sup> 5s<sup>2</sup> 5p<sup>5</sup>","2.66","2, 8, 18, 18, 7","Chất rắn tím đen thăng hoa, vi chất ngăn ngừa bướu cổ."],
+      [54,"Xe","Xenon","Xenon","131.29","noble",5,18,"[Kr] 4d<sup>10</sup> 5s<sup>2</sup> 5p<sup>6</sup>","2.60","2, 8, 18, 18, 8","Dùng trong đèn pha siêu sáng và động cơ đẩy ion tàu vũ trụ."],
+      [55,"Cs","Caesium","Xesi","132.91","alkali",6,1,"[Xe] 6s<sup>1</sup>","0.79","2, 8, 18, 18, 8, 1","Kim loại kiềm cực mạnh, chuẩn định nghĩa giây đồng hồ nguyên tử."],
+      [56,"Ba","Barium","Bari","137.33","alkaline",6,2,"[Xe] 6s<sup>2</sup>","0.89","2, 8, 18, 18, 8, 2","Tạo ngọn lửa màu lục; BaSO<sub>4</sub> dùng chụp X-quang dạ dày."],
+      // Lanthanides (57-71)
+      [57,"La","Lanthanum","Lantan","138.91","lanthanide",9,3,"[Xe] 5d<sup>1</sup> 6s<sup>2</sup>","1.10","2, 8, 18, 18, 9, 2","Nguyên tố mở đầu họ Lanthanide, dùng trong kính quang học."],
+      [58,"Ce","Cerium","Xeri","140.12","lanthanide",9,4,"[Xe] 4f<sup>1</sup> 5d<sup>1</sup> 6s<sup>2</sup>","1.12","2, 8, 18, 19, 9, 2","Đất hiếm phổ biến nhất, dùng làm đá lửa bật lửa."],
+      [59,"Pr","Praseodymium","Prazeođim","140.91","lanthanide",9,5,"[Xe] 4f<sup>3</sup> 6s<sup>2</sup>","1.13","2, 8, 18, 21, 8, 2","Tạo kính bảo hộ thợ hàn và nam châm vĩnh cửu."],
+      [60,"Nd","Neodymium","Neođim","144.24","lanthanide",9,6,"[Xe] 4f<sup>4</sup> 6s<sup>2</sup>","1.14","2, 8, 18, 22, 8, 2","Chế tạo nam châm NdFeB siêu mạnh cho tai nghe và tua-bin gió."],
+      [61,"Pm","Promethium","Prometi","[145]","lanthanide",9,7,"[Xe] 4f<sup>5</sup> 6s<sup>2</sup>","1.13","2, 8, 18, 23, 8, 2","Nguyên tố đất hiếm phóng xạ duy nhất không có đồng vị bền."],
+      [62,"Sm","Samarium","Samari","150.36","lanthanide",9,8,"[Xe] 4f<sup>6</sup> 6s<sup>2</sup>","1.17","2, 8, 18, 24, 8, 2","Nam châm Samarium-Cobalt chịu nhiệt cao."],
+      [63,"Eu","Europium","Europi","151.96","lanthanide",9,9,"[Xe] 4f<sup>7</sup> 6s<sup>2</sup>","1.20","2, 8, 18, 25, 8, 2","Chất phát quang đỏ trên màn hình và mực chống giả tiền Euro."],
+      [64,"Gd","Gadolinium","Gađolini","157.25","lanthanide",9,10,"[Xe] 4f<sup>7</sup> 5d<sup>1</sup> 6s<sup>2</sup>","1.20","2, 8, 18, 25, 9, 2","Thuốc tương phản từ trong chẩn đoán hình ảnh MRI."],
+      [65,"Tb","Terbium","Terbi","158.93","lanthanide",9,11,"[Xe] 4f<sup>9</sup> 6s<sup>2</sup>","1.20","2, 8, 18, 27, 8, 2","Nguyên tố biểu tượng của trang web! Phát quang xanh lục tinh khiết."],
+      [66,"Dy","Dysprosium","Đisprosi","162.50","lanthanide",9,12,"[Xe] 4f<sup>10</sup> 6s<sup>2</sup>","1.22","2, 8, 18, 28, 8, 2","Giúp nam châm xe điện giữ từ tính ở nhiệt độ cao."],
+      [67,"Ho","Holmium","Honmi","164.93","lanthanide",9,13,"[Xe] 4f<sup>11</sup> 6s<sup>2</sup>","1.23","2, 8, 18, 29, 8, 2","Có mômen từ lớn nhất trong mọi nguyên tố tự nhiên."],
+      [68,"Er","Erbium","Erbi","167.26","lanthanide",9,14,"[Xe] 4f<sup>12</sup> 6s<sup>2</sup>","1.24","2, 8, 18, 30, 8, 2","Khuếch đại tín hiệu trong sợi cáp quang viễn thông."],
+      [69,"Tm","Thulium","Tuli","168.93","lanthanide",9,15,"[Xe] 4f<sup>13</sup> 6s<sup>2</sup>","1.25","2, 8, 18, 31, 8, 2","Nguồn phát tia X di động trong y tế."],
+      [70,"Yb","Ytterbium","Yterbi","173.05","lanthanide",9,16,"[Xe] 4f<sup>14</sup> 6s<sup>2</sup>","1.10","2, 8, 18, 32, 8, 2","Ứng dụng trong đồng hồ quang học chính xác cao và laser."],
+      [71,"Lu","Lutetium","Luteti","174.97","lanthanide",9,17,"[Xe] 4f<sup>14</sup> 5d<sup>1</sup> 6s<sup>2</sup>","1.27","2, 8, 18, 32, 9, 2","Nguyên tố cuối cùng và nặng nhất họ Lanthanide."],
+      // Period 6 continued
+      [72,"Hf","Hafnium","Hafni","178.49","transition",6,4,"[Xe] 4f<sup>14</sup> 5d<sup>2</sup> 6s<sup>2</sup>","1.30","2, 8, 18, 32, 10, 2","Vật liệu cách điện cổng transistor trong vi xử lý hiện đại."],
+      [73,"Ta","Tantalum","Tantan","180.95","transition",6,5,"[Xe] 4f<sup>14</sup> 5d<sup>3</sup> 6s<sup>2</sup>","1.50","2, 8, 18, 32, 11, 2","Chế tạo tụ điện siêu nhỏ trong điện thoại thông minh."],
+      [74,"W","Tungsten","Vonfram","183.84","transition",6,6,"[Xe] 4f<sup>14</sup> 5d<sup>4</sup> 6s<sup>2</sup>","2.36","2, 8, 18, 32, 12, 2","Kim loại có nhiệt độ nóng chảy cao nhất (3422°C)."],
+      [75,"Re","Rhenium","Reni","186.21","transition",6,7,"[Xe] 4f<sup>14</sup> 5d<sup>5</sup> 6s<sup>2</sup>","1.90","2, 8, 18, 32, 13, 2","Siêu hợp kim cho cánh tua-bin động cơ phản lực."],
+      [76,"Os","Osmium","Osimi","190.23","transition",6,8,"[Xe] 4f<sup>14</sup> 5d<sup>6</sup> 6s<sup>2</sup>","2.20","2, 8, 18, 32, 14, 2","Kim loại có khối lượng riêng lớn nhất (22.59 g/cm<sup>3</sup>)."],
+      [77,"Ir","Iridium","Iriđi","192.22","transition",6,9,"[Xe] 4f<sup>14</sup> 5d<sup>7</sup> 6s<sup>2</sup>","2.20","2, 8, 18, 32, 15, 2","Chống ăn mòn bậc nhất, dấu vết thiên thạch kỷ Phấn trắng."],
+      [78,"Pt","Platinum","Bạch kim (Platin)","195.08","transition",6,10,"[Xe] 4f<sup>14</sup> 5d<sup>9</sup> 6s<sup>1</sup>","2.28","2, 8, 18, 32, 17, 1","Kim loại quý làm trang sức, xúc tác và thuốc trị ung thư Cisplatin."],
+      [79,"Au","Gold","Vàng","196.97","transition",6,11,"[Xe] 4f<sup>14</sup> 5d<sup>10</sup> 6s<sup>1</sup>","2.54","2, 8, 18, 32, 18, 1","Kim loại dẻo nhất, ánh kim vàng rực không bị oxy hóa."],
+      [80,"Hg","Mercury","Thủy ngân","200.59","transition",6,12,"[Xe] 4f<sup>14</sup> 5d<sup>10</sup> 6s<sup>2</sup>","2.00","2, 8, 18, 32, 18, 2","Kim loại duy nhất ở thể lỏng ở nhiệt độ phòng."],
+      [81,"Tl","Thallium","Tali","204.38","post-trans",6,13,"[Xe] 4f<sup>14</sup> 5d<sup>10</sup> 6s<sup>2</sup> 6p<sup>1</sup>","1.62","2, 8, 18, 32, 18, 3","Kim loại mềm màu xám bạc, hợp chất có độc tính rất cao."],
+      [82,"Pb","Lead","Chì","207.2","post-trans",6,14,"[Xe] 4f<sup>14</sup> 5d<sup>10</sup> 6s<sup>2</sup> 6p<sup>2</sup>","2.33","2, 8, 18, 32, 18, 4","Dùng làm bản cực ắc quy axit-chì và tấm chắn tia phóng xạ."],
+      [83,"Bi","Bismuth","Bitmut","208.98","post-trans",6,15,"[Xe] 4f<sup>14</sup> 5d<sup>10</sup> 6s<sup>2</sup> 6p<sup>3</sup>","2.02","2, 8, 18, 32, 18, 5","Kết tinh bậc thang óng ánh cầu vồng tuyệt đẹp."],
+      [84,"Po","Polonium","Poloni","[209]","post-trans",6,16,"[Xe] 4f<sup>14</sup> 5d<sup>10</sup> 6s<sup>2</sup> 6p<sup>4</sup>","2.00","2, 8, 18, 32, 18, 6","Nguyên tố phóng xạ do Marie và Pierre Curie phát hiện."],
+      [85,"At","Astatine","Atatin","[210]","halogen",6,17,"[Xe] 4f<sup>14</sup> 5d<sup>10</sup> 6s<sup>2</sup> 6p<sup>5</sup>","2.20","2, 8, 18, 32, 18, 7","Nguyên tố tự nhiên hiếm nhất trên vỏ Trái Đất."],
+      [86,"Rn","Radon","Rađon","[222]","noble",6,18,"[Xe] 4f<sup>14</sup> 5d<sup>10</sup> 6s<sup>2</sup> 6p<sup>6</sup>","2.20","2, 8, 18, 32, 18, 8","Khí hiếm phóng xạ nặng sinh ra từ phân rã tự nhiên của Urani."],
+      [87,"Fr","Francium","Franxi","[223]","alkali",7,1,"[Rn] 7s<sup>1</sup>","0.70","2, 8, 18, 32, 18, 8, 1","Kim loại kiềm phóng xạ cực kỳ kém bền."],
+      [88,"Ra","Radium","Rađi","[226]","alkaline",7,2,"[Rn] 7s<sup>2</sup>","0.90","2, 8, 18, 32, 18, 8, 2","Phát quang xanh mờ trong bóng tối, do Marie Curie tìm ra."],
+      // Actinides (89-103)
+      [89,"Ac","Actinium","Actini","[227]","actinide",10,3,"[Rn] 6d<sup>1</sup> 7s<sup>2</sup>","1.10","2, 8, 18, 32, 18, 9, 2","Nguyên tố mở đầu họ Actinide phóng xạ."],
+      [90,"Th","Thorium","Thori","232.04","actinide",10,4,"[Rn] 6d<sup>2</sup> 7s<sup>2</sup>","1.30","2, 8, 18, 32, 18, 10, 2","Nhiên liệu hạt nhân tiềm năng sạch hơn Urani."],
+      [91,"Pa","Protactinium","Protactini","231.04","actinide",10,5,"[Rn] 5f<sup>2</sup> 6d<sup>1</sup> 7s<sup>2</sup>","1.50","2, 8, 18, 32, 20, 9, 2","Kim loại phóng xạ hiếm màu bạc sáng."],
+      [92,"U","Uranium","Urani","238.03","actinide",10,6,"[Rn] 5f<sup>3</sup> 6d<sup>1</sup> 7s<sup>2</sup>","1.38","2, 8, 18, 32, 21, 9, 2","Nhiên liệu chính cho các nhà máy điện hạt nhân."],
+      [93,"Np","Neptunium","Neptuni","[237]","actinide",10,7,"[Rn] 5f<sup>4</sup> 6d<sup>1</sup> 7s<sup>2</sup>","1.36","2, 8, 18, 32, 22, 9, 2","Nguyên tố siêu Urani đầu tiên được tổng hợp."],
+      [94,"Pu","Plutonium","Plutoni","[244]","actinide",10,8,"[Rn] 5f<sup>6</sup> 7s<sup>2</sup>","1.28","2, 8, 18, 32, 24, 8, 2","Dùng trong nguồn nhiệt đồng vị cho tàu thăm dò vũ trụ."],
+      [95,"Am","Americium","Amerixi","[243]","actinide",10,9,"[Rn] 5f<sup>7</sup> 7s<sup>2</sup>","1.13","2, 8, 18, 32, 25, 8, 2","Có mặt trong đầu báo khói ion hóa gia đình."],
+      [96,"Cm","Curium","Curi","[247]","actinide",10,10,"[Rn] 5f<sup>7</sup> 6d<sup>1</sup> 7s<sup>2</sup>","1.28","2, 8, 18, 32, 25, 9, 2","Đặt theo tên vợ chồng nhà bác học Marie và Pierre Curie."],
+      [97,"Bk","Berkelium","Berkeli","[247]","actinide",10,11,"[Rn] 5f<sup>9</sup> 7s<sup>2</sup>","1.30","2, 8, 18, 32, 27, 8, 2","Tổng hợp tại Đại học California, Berkeley."],
+      [98,"Cf","Californium","Californi","[251]","actinide",10,12,"[Rn] 5f<sup>10</sup> 7s<sup>2</sup>","1.30","2, 8, 18, 32, 28, 8, 2","Nguồn phát neutron mạnh dùng khởi động lò phản ứng."],
+      [99,"Es","Einsteinium","Einsteini","[252]","actinide",10,13,"[Rn] 5f<sup>11</sup> 7s<sup>2</sup>","1.30","2, 8, 18, 32, 29, 8, 2","Đặt tên vinh danh nhà vật lý Albert Einstein."],
+      [100,"Fm","Fermium","Fecmi","[257]","actinide",10,14,"[Rn] 5f<sup>12</sup> 7s<sup>2</sup>","1.30","2, 8, 18, 32, 30, 8, 2","Đặt theo tên nhà vật lý hạt nhân Enrico Fermi."],
+      [101,"Md","Mendelevium","Menđelevi","[258]","actinide",10,15,"[Rn] 5f<sup>13</sup> 7s<sup>2</sup>","1.30","2, 8, 18, 32, 31, 8, 2","Vinh danh Dmitri Mendeleev — cha đẻ Bảng tuần hoàn."],
+      [102,"No","Nobelium","Nobeli","[259]","actinide",10,16,"[Rn] 5f<sup>14</sup> 7s<sup>2</sup>","1.30","2, 8, 18, 32, 32, 8, 2","Đặt theo tên Alfred Nobel."],
+      [103,"Lr","Lawrencium","Lorenxi","[266]","actinide",10,17,"[Rn] 5f<sup>14</sup> 7s<sup>2</sup> 7p<sup>1</sup>","1.30","2, 8, 18, 32, 32, 8, 3","Nguyên tố khép lại họ Actinide."],
+      // Period 7 continued (104-118)
+      [104,"Rf","Rutherfordium","Rơdơfođi","[267]","transition",7,4,"[Rn] 5f<sup>14</sup> 6d<sup>2</sup> 7s<sup>2</sup>","—","2, 8, 18, 32, 32, 10, 2","Nguyên tố siêu nặng đặt theo tên Ernest Rutherford."],
+      [105,"Db","Dubnium","Đupni","[268]","transition",7,5,"[Rn] 5f<sup>14</sup> 6d<sup>3</sup> 7s<sup>2</sup>","—","2, 8, 18, 32, 32, 11, 2","Tổng hợp nhân tạo tại viện nghiên cứu Dubna."],
+      [106,"Sg","Seaborgium","Sibogi","[269]","transition",7,6,"[Rn] 5f<sup>14</sup> 6d<sup>4</sup> 7s<sup>2</sup>","—","2, 8, 18, 32, 32, 12, 2","Đặt theo tên nhà hóa học Glenn T. Seaborg."],
+      [107,"Bh","Bohrium","Bori","[270]","transition",7,7,"[Rn] 5f<sup>14</sup> 6d<sup>5</sup> 7s<sup>2</sup>","—","2, 8, 18, 32, 32, 13, 2","Vinh danh nhà vật lý Niels Bohr."],
+      [108,"Hs","Hassium","Hasi","[277]","transition",7,8,"[Rn] 5f<sup>14</sup> 6d<sup>6</sup> 7s<sup>2</sup>","—","2, 8, 18, 32, 32, 14, 2","Tổng hợp tại bang Hesse, Đức."],
+      [109,"Mt","Meitnerium","Meitneri","[278]","unknown",7,9,"[Rn] 5f<sup>14</sup> 6d<sup>7</sup> 7s<sup>2</sup>","—","2, 8, 18, 32, 32, 15, 2","Vinh danh nhà vật lý nữ Lise Meitner."],
+      [110,"Ds","Darmstadtium","Đamstati","[281]","unknown",7,10,"[Rn] 5f<sup>14</sup> 6d<sup>8</sup> 7s<sup>2</sup>","—","2, 8, 18, 32, 32, 16, 2","Tổng hợp tại trung tâm GSI Darmstadt."],
+      [111,"Rg","Roentgenium","Rơngheni","[282]","unknown",7,11,"[Rn] 5f<sup>14</sup> 6d<sup>9</sup> 7s<sup>2</sup>","—","2, 8, 18, 32, 32, 17, 2","Vinh danh Wilhelm Röntgen — người tìm ra tia X."],
+      [112,"Cn","Copernicium","Copernixi","[285]","transition",7,12,"[Rn] 5f<sup>14</sup> 6d<sup>10</sup> 7s<sup>2</sup>","—","2, 8, 18, 32, 32, 18, 2","Vinh danh nhà thiên văn Nicolaus Copernicus."],
+      [113,"Nh","Nihonium","Nihoni","[286]","unknown",7,13,"[Rn] 5f<sup>14</sup> 6d<sup>10</sup> 7s<sup>2</sup> 7p<sup>1</sup>","—","2, 8, 18, 32, 32, 18, 3","Nguyên tố đầu tiên được khám phá tại châu Á (Nhật Bản)."],
+      [114,"Fl","Flerovium","Flerovi","[289]","unknown",7,14,"[Rn] 5f<sup>14</sup> 6d<sup>10</sup> 7s<sup>2</sup> 7p<sup>2</sup>","—","2, 8, 18, 32, 32, 18, 4","Nguyên tố siêu nặng với thời gian bán rã vài giây."],
+      [115,"Mc","Moscovium","Moscovi","[290]","unknown",7,15,"[Rn] 5f<sup>14</sup> 6d<sup>10</sup> 7s<sup>2</sup> 7p<sup>3</sup>","—","2, 8, 18, 32, 32, 18, 5","Tổng hợp nhân tạo qua va chạm hạt nhân."],
+      [116,"Lv","Livermorium","Livermori","[293]","unknown",7,16,"[Rn] 5f<sup>14</sup> 6d<sup>10</sup> 7s<sup>2</sup> 7p<sup>4</sup>","—","2, 8, 18, 32, 32, 18, 6","Đặt theo phòng thí nghiệm quốc gia Lawrence Livermore."],
+      [117,"Ts","Tennessine","Tennessin","[294]","unknown",7,17,"[Rn] 5f<sup>14</sup> 6d<sup>10</sup> 7s<sup>2</sup> 7p<sup>5</sup>","—","2, 8, 18, 32, 32, 18, 7","Nguyên tố halogen siêu nặng tổng hợp năm 2010."],
+      [118,"Og","Oganesson","Oganeson","[294]","unknown",7,18,"[Rn] 5f<sup>14</sup> 6d<sup>10</sup> 7s<sup>2</sup> 7p<sup>6</sup>","—","2, 8, 18, 32, 32, 18, 8","Nguyên tố nặng nhất hiện được công nhận trong bảng tuần hoàn."]
+    ];
+
+    let activeElementZ = 6; // Default Carbon like screenshot
+
+    function renderMiniBohrSVG(shellsStr) {
+      const shells = shellsStr.split(",").map(s => parseInt(s.trim(), 10));
+      const size = 112;
+      const cx = size / 2, cy = size / 2;
+      let svg = `<svg viewBox="0 0 ${size} ${size}" class="w-full h-full">`;
+      svg += `<circle cx="${cx}" cy="${cy}" r="8" fill="#67e8f9" />`;
+      const maxRings = Math.min(shells.length, 5);
+      for (let i = 0; i < maxRings; i++) {
+        const r = 16 + i * 9;
+        svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(224,231,255,0.35)" stroke-width="1" />`;
+        const count = Math.min(shells[i], 14);
+        for (let e = 0; e < count; e++) {
+          const angle = (2 * Math.PI * e) / count - Math.PI / 2;
+          const ex = cx + r * Math.cos(angle);
+          const ey = cy + r * Math.sin(angle);
+          svg += `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="2.3" fill="#e879f9" />`;
+        }
+      }
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function selectElement(el) {
+      activeElementZ = el[0];
+      const cat = CATEGORY_META[el[5]] || CATEGORY_META.unknown;
+      const card = document.getElementById("featuredElementCard");
+      card.className = `m-1 rounded-2xl p-4 sm:p-5 border transition-colors duration-200 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-inner backdrop-blur-md ${cat.cls}`;
+
+      document.getElementById("featZ").textContent = el[0];
+      document.getElementById("featSym").textContent = el[1];
+      document.getElementById("featEnName").textContent = el[2];
+      document.getElementById("featViName").textContent = el[3];
+      document.getElementById("featMass").textContent = `${el[4]} u`;
+      document.getElementById("featConfig").innerHTML = el[8];
+      document.getElementById("featCatLabel").textContent = cat.label;
+      document.getElementById("featElectro").textContent = el[9];
+      document.getElementById("featNote").innerHTML = el[11];
+      document.getElementById("featShellsText").textContent = `Lớp e: ${el[10]}`;
+      document.getElementById("miniBohrCanvas").innerHTML = renderMiniBohrSVG(el[10]);
+
+      document.querySelectorAll(".el-cell").forEach(cell => {
+        cell.classList.toggle("active-el", Number(cell.dataset.z) === activeElementZ);
+      });
+    }
+
+    function buildPeriodicTable() {
+      const mainContainer = document.getElementById("periodicTableContainer");
+      const fBlockContainer = document.getElementById("fBlockContainer");
+
+      // Placeholders for Lanthanide & Actinide in main table
+      const laPlaceholder = document.createElement("div");
+      laPlaceholder.style.cssText = "grid-row: 6; grid-column: 3;";
+      laPlaceholder.className = "rounded-lg border border-pink-400/40 bg-pink-950/40 flex flex-col items-center justify-center p-1 text-center text-[10px] text-pink-200 font-semibold";
+      laPlaceholder.innerHTML = `<span>57–71</span><span class="font-bold">La–Lu</span><span class="text-[8px] opacity-75">Lanthanide</span>`;
+      mainContainer.appendChild(laPlaceholder);
+
+      const acPlaceholder = document.createElement("div");
+      acPlaceholder.style.cssText = "grid-row: 7; grid-column: 3;";
+      acPlaceholder.className = "rounded-lg border border-rose-400/40 bg-rose-950/40 flex flex-col items-center justify-center p-1 text-center text-[10px] text-rose-200 font-semibold";
+      acPlaceholder.innerHTML = `<span>89–103</span><span class="font-bold">Ac–Lr</span><span class="text-[8px] opacity-75">Actinide</span>`;
+      mainContainer.appendChild(acPlaceholder);
+
+      ELEMENTS.forEach(el => {
+        const [z, sym, en, vi, mass, catKey, row, col] = el;
+        const cat = CATEGORY_META[catKey] || CATEGORY_META.unknown;
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.dataset.z = z;
+        cell.dataset.cat = catKey;
+        cell.dataset.search = `${z} ${sym.toLowerCase()} ${en.toLowerCase()} ${vi.toLowerCase()}`;
+        cell.className = `el-cell rounded-lg border p-1 flex flex-col items-center justify-between text-center cursor-pointer select-none ${cat.cls}`;
+
+        if (row <= 7) {
+          cell.style.gridRow = row;
+          cell.style.gridColumn = col;
+          mainContainer.appendChild(cell);
+        } else {
+          cell.style.gridRow = row - 8;
+          cell.style.gridColumn = col;
+          fBlockContainer.appendChild(cell);
+        }
+
+        cell.innerHTML = `
+          <span class="text-[9px] font-semibold opacity-75 self-start leading-none">${z}</span>
+          <span class="text-sm sm:text-base font-extrabold leading-tight">${sym}</span>
+          <span class="text-[9px] font-semibold truncate w-full leading-tight">${en}</span>
+          <span class="text-[8px] opacity-75 truncate w-full leading-none">${vi}</span>
+          <span class="text-[8px] font-mono opacity-70 leading-none mt-0.5">${mass}</span>
+        `;
+
+        cell.addEventListener("mouseenter", () => selectElement(el));
+        cell.addEventListener("click", () => selectElement(el));
+      });
+
+      // Build Legend
+      const legendBox = document.getElementById("categoryLegend");
+      Object.entries(CATEGORY_META).forEach(([key, meta]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `px-2.5 py-1 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition hover:scale-105 ${meta.cls}`;
+        btn.innerHTML = `<span class="w-2.5 h-2.5 rounded-sm bg-current opacity-60"></span><span>${meta.label}</span>`;
+        btn.addEventListener("click", () => filterByCategory(key));
+        legendBox.appendChild(btn);
+      });
+
+      // Default select Carbon (Z=6)
+      const carbon = ELEMENTS.find(e => e[0] === 6);
+      if (carbon) selectElement(carbon);
+    }
+
+    function filterByCategory(catKey) {
+      document.querySelectorAll(".el-cell").forEach(c => {
+        c.classList.toggle("el-dimmed", c.dataset.cat !== catKey);
+      });
+    }
+
+    function resetCategoryFilter() {
+      document.getElementById("elementSearch").value = "";
+      document.querySelectorAll(".el-cell").forEach(c => c.classList.remove("el-dimmed"));
+    }
+
+    document.getElementById("elementSearch").addEventListener("input", function () {
+      const q = this.value.trim().toLowerCase();
+      document.querySelectorAll(".el-cell").forEach(c => {
+        if (!q) {
+          c.classList.remove("el-dimmed");
+        } else {
+          c.classList.toggle("el-dimmed", !c.dataset.search.includes(q));
+        }
+      });
+    });
+
+    /* ------------------------------------------------------------
+       4. 52 COMMON PRECIPITATES RENDERING (DARK COSMIC CARDS)
+       ------------------------------------------------------------ */
+    const PRECIPITATES = [
+      { formula: "AgCl", en: "Silver chloride", vi: "Bạc clorua", colorName: "Trắng (hóa đen ngoài sáng)", hex: "#f8fafc", sol: "Không tan", form: "AgNO<sub>3</sub> + HCl → AgCl↓ + HNO<sub>3</sub>", dissolve: "Tan trong dung dịch NH<sub>3</sub> dư tạo phức [Ag(NH<sub>3</sub>)<sub>2</sub>]Cl hoặc KCN." },
+      { formula: "AgBr", en: "Silver bromide", vi: "Bạc bromua", colorName: "Vàng nhạt", hex: "#fef08a", sol: "Không tan", form: "AgNO<sub>3</sub> + NaBr → AgBr↓ + NaNO<sub>3</sub>", dissolve: "Tan trong dung dịch NH<sub>3</sub> đặc dư hoặc Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>." },
+      { formula: "AgI", en: "Silver iodide", vi: "Bạc iotua", colorName: "Vàng đậm", hex: "#eab308", sol: "Không tan", form: "AgNO<sub>3</sub> + KI → AgI↓ + KNO<sub>3</sub>", dissolve: "Không tan trong NH<sub>3</sub>, tan trong KCN hoặc Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>." },
+      { formula: "BaSO<sub>4</sub>", en: "Barium sulfate", vi: "Bari sunfat", colorName: "Trắng", hex: "#ffffff", sol: "Không tan", form: "BaCl<sub>2</sub> + H<sub>2</sub>SO<sub>4</sub> → BaSO<sub>4</sub>↓ + 2HCl", dissolve: "Không tan trong axit mạnh; nung với Na<sub>2</sub>CO<sub>3</sub> chuyển thành BaCO<sub>3</sub> rồi hòa tan bằng HCl." },
+      { formula: "CaCO<sub>3</sub>", en: "Calcium carbonate", vi: "Canxi cacbonat", colorName: "Trắng", hex: "#f1f5f9", sol: "Không tan", form: "Ca(OH)<sub>2</sub> + CO<sub>2</sub> → CaCO<sub>3</sub>↓ + H<sub>2</sub>O", dissolve: "Tan dễ trong axit (HCl) hoặc nước chứa CO<sub>2</sub> dư tạo Ca(HCO<sub>3</sub>)<sub>2</sub>." },
+      { formula: "BaCO<sub>3</sub>", en: "Barium carbonate", vi: "Bari cacbonat", colorName: "Trắng", hex: "#f8fafc", sol: "Không tan", form: "BaCl<sub>2</sub> + Na<sub>2</sub>CO<sub>3</sub> → BaCO<sub>3</sub>↓ + 2NaCl", dissolve: "Tan dễ trong HCl, HNO<sub>3</sub> giải phóng khí CO<sub>2</sub>." },
+      { formula: "Cu(OH)<sub>2</sub>", en: "Copper(II) hydroxide", vi: "Đồng(II) hiđroxit", colorName: "Xanh lam", hex: "#3b82f6", sol: "Không tan", form: "CuSO<sub>4</sub> + 2NaOH → Cu(OH)<sub>2</sub>↓ + Na<sub>2</sub>SO<sub>4</sub>", dissolve: "Tan trong axit (HCl), dung dịch NH<sub>3</sub> dư tạo phức xanh thẫm hoặc ancol đa chức." },
+      { formula: "Fe(OH)<sub>2</sub>", en: "Iron(II) hydroxide", vi: "Sắt(II) hiđroxit", colorName: "Trắng xanh", hex: "#a7f3d0", sol: "Không tan", form: "FeSO<sub>4</sub> + 2NaOH → Fe(OH)<sub>2</sub>↓ + Na<sub>2</sub>SO<sub>4</sub>", dissolve: "Tan trong axit (HCl, H<sub>2</sub>SO<sub>4</sub>); ngoài không khí hóa nâu đỏ thành Fe(OH)<sub>3</sub>." },
+      { formula: "Fe(OH)<sub>3</sub>", en: "Iron(III) hydroxide", vi: "Sắt(III) hiđroxit", colorName: "Nâu đỏ", hex: "#9a3412", sol: "Không tan", form: "FeCl<sub>3</sub> + 3NaOH → Fe(OH)<sub>3</sub>↓ + 3NaCl", dissolve: "Tan dễ trong các dung dịch axit mạnh như HCl, H<sub>2</sub>SO<sub>4</sub>, HNO<sub>3</sub>." },
+      { formula: "Al(OH)<sub>3</sub>", en: "Aluminium hydroxide", vi: "Nhôm hiđroxit", colorName: "Trắng keo", hex: "#e2e8f0", sol: "Lưỡng tính", form: "AlCl<sub>3</sub> + 3NH<sub>3</sub> + 3H<sub>2</sub>O → Al(OH)<sub>3</sub>↓ + 3NH<sub>4</sub>Cl", dissolve: "Kết tủa lưỡng tính: tan trong cả axit mạnh (HCl) và kiềm mạnh dư (NaOH)." },
+      { formula: "Zn(OH)<sub>2</sub>", en: "Zinc hydroxide", vi: "Kẽm hiđroxit", colorName: "Trắng keo", hex: "#f1f5f9", sol: "Lưỡng tính", form: "ZnSO<sub>4</sub> + 2NaOH → Zn(OH)<sub>2</sub>↓ + Na<sub>2</sub>SO<sub>4</sub>", dissolve: "Tan trong axit mạnh, kiềm mạnh dư (NaOH) và dung dịch NH<sub>3</sub> dư." },
+      { formula: "Mg(OH)<sub>2</sub>", en: "Magnesium hydroxide", vi: "Magie hiđroxit", colorName: "Trắng", hex: "#ffffff", sol: "Không tan", form: "MgCl<sub>2</sub> + 2NaOH → Mg(OH)<sub>2</sub>↓ + 2NaCl", dissolve: "Tan trong axit và dung dịch muối amoni (NH<sub>4</sub>Cl)." },
+      { formula: "CuS", en: "Copper(II) sulfide", vi: "Đồng(II) sunfua", colorName: "Đen", hex: "#1e293b", sol: "Không tan", form: "CuSO<sub>4</sub> + H<sub>2</sub>S → CuS↓ + H<sub>2</sub>SO<sub>4</sub>", dissolve: "Không tan trong HCl loãng; tan trong HNO<sub>3</sub> đặc nóng tạo khí NO<sub>2</sub>." },
+      { formula: "PbS", en: "Lead(II) sulfide", vi: "Chì(II) sunfua", colorName: "Đen", hex: "#0f172a", sol: "Không tan", form: "Pb(NO<sub>3</sub>)<sub>2</sub> + H<sub>2</sub>S → PbS↓ + 2HNO<sub>3</sub>", dissolve: "Tan trong HNO<sub>3</sub> đặc nóng hoặc H<sub>2</sub>O<sub>2</sub> (chuyển thành PbSO<sub>4</sub> trắng)." },
+      { formula: "Ag<sub>2</sub>S", en: "Silver sulfide", vi: "Bạc sunfua", colorName: "Đen", hex: "#18181b", sol: "Không tan", form: "2AgNO<sub>3</sub> + H<sub>2</sub>S → Ag<sub>2</sub>S↓ + 2HNO<sub>3</sub>", dissolve: "Tan trong HNO<sub>3</sub> đặc nóng hoặc dung dịch KCN có mặt O<sub>2</sub>." },
+      { formula: "FeS", en: "Iron(II) sulfide", vi: "Sắt(II) sunfua", colorName: "Đen", hex: "#334155", sol: "Không tan", form: "FeCl<sub>2</sub> + Na<sub>2</sub>S → FeS↓ + 2NaCl", dissolve: "Tan dễ trong axit HCl loãng giải phóng khí H<sub>2</sub>S mùi trứng thối." },
+      { formula: "ZnS", en: "Zinc sulfide", vi: "Kẽm sunfua", colorName: "Trắng", hex: "#f8fafc", sol: "Không tan", form: "ZnCl<sub>2</sub> + (NH<sub>4</sub>)<sub>2</sub>S → ZnS↓ + 2NH<sub>4</sub>Cl", dissolve: "Tan trong dung dịch axit HCl, H<sub>2</sub>SO<sub>4</sub> loãng." },
+      { formula: "CdS", en: "Cadmium sulfide", vi: "Cađimi sunfua", colorName: "Vàng tươi", hex: "#facc15", sol: "Không tan", form: "CdSO<sub>4</sub> + H<sub>2</sub>S → CdS↓ + H<sub>2</sub>SO<sub>4</sub>", dissolve: "Tan trong axit HCl đặc hoặc HNO<sub>3</sub>." },
+      { formula: "MnS", en: "Manganese(II) sulfide", vi: "Mangan(II) sunfua", colorName: "Hồng nhạt", hex: "#fbcfe8", sol: "Không tan", form: "MnCl<sub>2</sub> + (NH<sub>4</sub>)<sub>2</sub>S → MnS↓ + 2NH<sub>4</sub>Cl", dissolve: "Tan dễ ngay cả trong axit yếu như CH<sub>3</sub>COOH." },
+      { formula: "HgS", en: "Mercury(II) sulfide", vi: "Thủy ngân(II) sunfua", colorName: "Đen / Đỏ son", hex: "#991b1b", sol: "Không tan", form: "HgCl<sub>2</sub> + H<sub>2</sub>S → HgS↓ + 2HCl", dissolve: "Chỉ tan trong nước cường toan (3HCl + HNO<sub>3</sub>)." },
+      { formula: "Bi<sub>2</sub>S<sub>3</sub>", en: "Bismuth(III) sulfide", vi: "Bitmut(III) sunfua", colorName: "Nâu đen", hex: "#451a03", sol: "Không tan", form: "2Bi(NO<sub>3</sub>)<sub>3</sub> + 3H<sub>2</sub>S → Bi<sub>2</sub>S<sub>3</sub>↓ + 6HNO<sub>3</sub>", dissolve: "Tan trong HNO<sub>3</sub> nóng hoặc HCl đặc đun sôi." },
+      { formula: "Ag<sub>3</sub>PO<sub>4</sub>", en: "Silver phosphate", vi: "Bạc photphat", colorName: "Vàng", hex: "#fde047", sol: "Không tan", form: "3AgNO<sub>3</sub> + Na<sub>3</sub>PO<sub>4</sub> → Ag<sub>3</sub>PO<sub>4</sub>↓ + 3NaNO<sub>3</sub>", dissolve: "Tan dễ trong axit HNO<sub>3</sub> loãng và dung dịch NH<sub>3</sub>." },
+      { formula: "Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>", en: "Calcium phosphate", vi: "Canxi photphat", colorName: "Trắng", hex: "#f8fafc", sol: "Không tan", form: "3CaCl<sub>2</sub> + 2Na<sub>3</sub>PO<sub>4</sub> → Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>↓ + 6NaCl", dissolve: "Tan trong axit vô cơ (HCl, H<sub>2</sub>SO<sub>4</sub> tạo supephotphat)." },
+      { formula: "BaCrO<sub>4</sub>", en: "Barium chromate", vi: "Bari cromat", colorName: "Vàng tươi", hex: "#facc15", sol: "Không tan", form: "BaCl<sub>2</sub> + K<sub>2</sub>CrO<sub>4</sub> → BaCrO<sub>4</sub>↓ + 2KCl", dissolve: "Tan trong axit mạnh (HCl, HNO<sub>3</sub>), không tan trong CH<sub>3</sub>COOH." },
+      { formula: "Ag<sub>2</sub>CrO<sub>4</sub>", en: "Silver chromate", vi: "Bạc cromat", colorName: "Đỏ gạch", hex: "#dc2626", sol: "Không tan", form: "2AgNO<sub>3</sub> + K<sub>2</sub>CrO<sub>4</sub> → Ag<sub>2</sub>CrO<sub>4</sub>↓ + 2KNO<sub>3</sub>", dissolve: "Tan trong HNO<sub>3</sub> loãng và dung dịch NH<sub>3</sub>." },
+      { formula: "PbI<sub>2</sub>", en: "Lead(II) iodide", vi: "Chì(II) iotua", colorName: "Vàng óng ánh", hex: "#eab308", sol: "Ít tan", form: "Pb(NO<sub>3</sub>)<sub>2</sub> + 2KI → PbI<sub>2</sub>↓ + 2KNO<sub>3</sub>", dissolve: "Tan trong nước nóng (kết tinh lại tạo tinh thể 'mưa vàng') hoặc KI dư." },
+      { formula: "PbSO<sub>4</sub>", en: "Lead(II) sulfate", vi: "Chì(II) sunfat", colorName: "Trắng", hex: "#f8fafc", sol: "Không tan", form: "Pb(NO<sub>3</sub>)<sub>2</sub> + Na<sub>2</sub>SO<sub>4</sub> → PbSO<sub>4</sub>↓ + 2NaNO<sub>3</sub>", dissolve: "Tan trong dung dịch kiềm đặc (NaOH dư) tạo [Pb(OH)<sub>4</sub>]<sup>2-</sup> hoặc CH<sub>3</sub>COONH<sub>4</sub>." },
+      { formula: "PbCl<sub>2</sub>", en: "Lead(II) chloride", vi: "Chì(II) clorua", colorName: "Trắng", hex: "#f1f5f9", sol: "Ít tan", form: "Pb(NO<sub>3</sub>)<sub>2</sub> + 2HCl → PbCl<sub>2</sub>↓ + 2HNO<sub>3</sub>", dissolve: "Tan nhiều trong nước nóng hoặc HCl đặc dư tạo [PbCl<sub>4</sub>]<sup>2-</sup>." },
+      { formula: "CaSO<sub>4</sub>", en: "Calcium sulfate", vi: "Canxi sunfat (Thạch cao)", colorName: "Trắng", hex: "#ffffff", sol: "Ít tan", form: "CaCl<sub>2</sub> + Na<sub>2</sub>SO<sub>4</sub> → CaSO<sub>4</sub>↓ + 2NaCl", dissolve: "Tan một phần trong nước, tan tốt hơn trong HCl đặc hoặc (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>." },
+      { formula: "SrSO<sub>4</sub>", en: "Strontium sulfate", vi: "Stronti sunfat", colorName: "Trắng", hex: "#f8fafc", sol: "Không tan", form: "SrCl<sub>2</sub> + Na<sub>2</sub>SO<sub>4</sub> → SrSO<sub>4</sub>↓ + 2NaCl", dissolve: "Đun sôi với Na<sub>2</sub>CO<sub>3</sub> chuyển thành SrCO<sub>3</sub> rồi hòa tan bằng HCl." },
+      { formula: "Ag<sub>2</sub>O", en: "Silver(I) oxide", vi: "Bạc oxit", colorName: "Nâu đen", hex: "#44403c", sol: "Không tan", form: "2AgNO<sub>3</sub> + 2NaOH → Ag<sub>2</sub>O↓ + 2NaNO<sub>3</sub> + H<sub>2</sub>O", dissolve: "Tan trong HNO<sub>3</sub> và dung dịch NH<sub>3</sub> tạo nước Tollens." },
+      { formula: "Cu<sub>2</sub>O", en: "Copper(I) oxide", vi: "Đồng(I) oxit", colorName: "Đỏ gạch", hex: "#b91c1c", sol: "Không tan", form: "R-CHO + 2Cu(OH)<sub>2</sub> + NaOH → R-COONa + Cu<sub>2</sub>O↓ + 3H<sub>2</sub>O", dissolve: "Tan trong HCl đặc (tạo phức [CuCl<sub>2</sub>]<sup>-</sup>) hoặc HNO<sub>3</sub>." },
+      { formula: "Cr(OH)<sub>3</sub>", en: "Chromium(III) hydroxide", vi: "Crom(III) hiđroxit", colorName: "Lục xám", hex: "#4d7c0f", sol: "Lưỡng tính", form: "CrCl<sub>3</sub> + 3NaOH → Cr(OH)<sub>3</sub>↓ + 3NaCl", dissolve: "Lưỡng tính: tan trong cả axit mạnh (HCl) và kiềm dư (NaOH) tạo [Cr(OH)<sub>4</sub>]<sup>-</sup>." },
+      { formula: "Sn(OH)<sub>2</sub>", en: "Tin(II) hydroxide", vi: "Thiếc(II) hiđroxit", colorName: "Trắng", hex: "#f1f5f9", sol: "Lưỡng tính", form: "SnCl<sub>2</sub> + 2NaOH → Sn(OH)<sub>2</sub>↓ + 2NaCl", dissolve: "Lưỡng tính: tan trong axit HCl và dung dịch kiềm mạnh NaOH." },
+      { formula: "Ni(OH)<sub>2</sub>", en: "Nickel(II) hydroxide", vi: "Niken(II) hiđroxit", colorName: "Xanh lục nhạt", hex: "#86efac", sol: "Không tan", form: "NiSO<sub>4</sub> + 2NaOH → Ni(OH)<sub>2</sub>↓ + Na<sub>2</sub>SO<sub>4</sub>", dissolve: "Tan trong axit và dung dịch NH<sub>3</sub> dư tạo phức xanh [Ni(NH<sub>3</sub>)<sub>6</sub>]<sup>2+</sup>." },
+      { formula: "Co(OH)<sub>2</sub>", en: "Cobalt(II) hydroxide", vi: "Coban(II) hiđroxit", colorName: "Hồng", hex: "#f472b6", sol: "Không tan", form: "CoCl<sub>2</sub> + 2NaOH → Co(OH)<sub>2</sub>↓ + 2NaCl", dissolve: "Tan trong axit mạnh và dung dịch NH<sub>3</sub> dư." },
+      { formula: "Mn(OH)<sub>2</sub>", en: "Manganese(II) hydroxide", vi: "Mangan(II) hiđroxit", colorName: "Trắng (hóa nâu)", hex: "#e7e5e4", sol: "Không tan", form: "MnCl<sub>2</sub> + 2NaOH → Mn(OH)<sub>2</sub>↓ + 2NaCl", dissolve: "Tan dễ trong axit và dung dịch NH<sub>4</sub>Cl." },
+      { formula: "SrCO<sub>3</sub>", en: "Strontium carbonate", vi: "Stronti cacbonat", colorName: "Trắng", hex: "#f8fafc", sol: "Không tan", form: "SrCl<sub>2</sub> + Na<sub>2</sub>CO<sub>3</sub> → SrCO<sub>3</sub>↓ + 2NaCl", dissolve: "Tan trong axit HCl, HNO<sub>3</sub>, CH<sub>3</sub>COOH giải phóng khí CO<sub>2</sub>." },
+      { formula: "MgCO<sub>3</sub>", en: "Magnesite / Magnesium carbonate", vi: "Magie cacbonat", colorName: "Trắng", hex: "#ffffff", sol: "Không tan", form: "MgCl<sub>2</sub> + Na<sub>2</sub>CO<sub>3</sub> → MgCO<sub>3</sub>↓ + 2NaCl", dissolve: "Tan dễ trong axit loãng giải phóng khí CO<sub>2</sub>." },
+      { formula: "FeCO<sub>3</sub>", en: "Iron(II) carbonate", vi: "Sắt(II) cacbonat", colorName: "Trắng xám", hex: "#cbd5e1", sol: "Không tan", form: "FeSO<sub>4</sub> + Na<sub>2</sub>CO<sub>3</sub> → FeCO<sub>3</sub>↓ + Na<sub>2</sub>SO<sub>4</sub>", dissolve: "Tan trong axit HCl, H<sub>2</sub>SO<sub>4</sub> loãng." },
+      { formula: "ZnCO<sub>3</sub>", en: "Zinc carbonate", vi: "Kẽm cacbonat", colorName: "Trắng", hex: "#f8fafc", sol: "Không tan", form: "ZnSO<sub>4</sub> + Na<sub>2</sub>CO<sub>3</sub> → ZnCO<sub>3</sub>↓ + Na<sub>2</sub>SO<sub>4</sub>", dissolve: "Tan trong axit mạnh và dung dịch kiềm mạnh NaOH dư." },
+      { formula: "BaSO<sub>3</sub>", en: "Barium sulfite", vi: "Bari sunfit", colorName: "Trắng", hex: "#f8fafc", sol: "Không tan", form: "Ba(OH)<sub>2</sub> + SO<sub>2</sub> → BaSO<sub>3</sub>↓ + H<sub>2</sub>O", dissolve: "Tan dễ trong axit HCl loãng giải phóng khí SO<sub>2</sub> mùi hắc (khác BaSO<sub>4</sub>)." },
+      { formula: "CaSO<sub>3</sub>", en: "Calcium sulfite", vi: "Canxi sunfit", colorName: "Trắng", hex: "#f1f5f9", sol: "Không tan", form: "Ca(OH)<sub>2</sub> + SO<sub>2</sub> → CaSO<sub>3</sub>↓ + H<sub>2</sub>O", dissolve: "Tan trong axit HCl loãng hoặc SO<sub>2</sub> dư tạo Ca(HSO<sub>3</sub>)<sub>2</sub>." },
+      { formula: "Ag<sub>2</sub>SO<sub>3</sub>", en: "Silver sulfite", vi: "Bạc sunfit", colorName: "Trắng", hex: "#f8fafc", sol: "Không tan", form: "2AgNO<sub>3</sub> + Na<sub>2</sub>SO<sub>3</sub> → Ag<sub>2</sub>SO<sub>3</sub>↓ + 2NaNO<sub>3</sub>", dissolve: "Tan trong HNO<sub>3</sub> loãng, NH<sub>3</sub> và Na<sub>2</sub>SO<sub>3</sub> dư." },
+      { formula: "CaC<sub>2</sub>O<sub>4</sub>", en: "Calcium oxalate", vi: "Canxi oxalat (Sỏi thận)", colorName: "Trắng", hex: "#ffffff", sol: "Không tan", form: "CaCl<sub>2</sub> + (NH<sub>4</sub>)<sub>2</sub>C<sub>2</sub>O<sub>4</sub> → CaC<sub>2</sub>O<sub>4</sub>↓ + 2NH<sub>4</sub>Cl", dissolve: "Không tan trong axit axetic; tan trong axit vô cơ mạnh (HCl, HNO<sub>3</sub>)." },
+      { formula: "BaC<sub>2</sub>O<sub>4</sub>", en: "Barium oxalate", vi: "Bari oxalat", colorName: "Trắng", hex: "#f8fafc", sol: "Không tan", form: "BaCl<sub>2</sub> + Na<sub>2</sub>C<sub>2</sub>O<sub>4</sub> → BaC<sub>2</sub>O<sub>4</sub>↓ + 2NaCl", dissolve: "Tan trong axit mạnh HCl, HNO<sub>3</sub>." },
+      { formula: "AgSCN", en: "Silver thiocyanate", vi: "Bạc thioxianat", colorName: "Trắng", hex: "#f8fafc", sol: "Không tan", form: "AgNO<sub>3</sub> + KSCN → AgSCN↓ + KNO<sub>3</sub>", dissolve: "Tan trong dung dịch NH<sub>3</sub> đặc hoặc KSCN dư." },
+      { formula: "CuSCN", en: "Copper(I) thiocyanate", vi: "Đồng(I) thioxianat", colorName: "Trắng", hex: "#f1f5f9", sol: "Không tan", form: "2CuSO<sub>4</sub> + 2KSCN + SO<sub>2</sub> + 2H<sub>2</sub>O → 2CuSCN↓ + 2H<sub>2</sub>SO<sub>4</sub> + K<sub>2</sub>SO<sub>4</sub>", dissolve: "Tan trong dung dịch NH<sub>3</sub> hoặc axit HNO<sub>3</sub> nóng." },
+      { formula: "Hg<sub>2</sub>Cl<sub>2</sub>", en: "Mercury(I) chloride (Calomel)", vi: "Thủy ngân(I) clorua", colorName: "Trắng", hex: "#f8fafc", sol: "Không tan", form: "Hg<sub>2</sub>(NO<sub>3</sub>)<sub>2</sub> + 2HCl → Hg<sub>2</sub>Cl<sub>2</sub>↓ + 2HNO<sub>3</sub>", dissolve: "Tan trong nước cường toan hoặc nước clo." },
+      { formula: "H<sub>2</sub>SiO<sub>3</sub>", en: "Silicic acid", vi: "Axit silixic", colorName: "Trắng keo", hex: "#e2e8f0", sol: "Không tan", form: "Na<sub>2</sub>SiO<sub>3</sub> + CO<sub>2</sub> + H<sub>2</sub>O → H<sub>2</sub>SiO<sub>3</sub>↓ + Na<sub>2</sub>CO<sub>3</sub>", dissolve: "Tan trong dung dịch kiềm mạnh (NaOH) hoặc axit HF." },
+      { formula: "S", en: "Elemental Sulfur", vi: "Lưu huỳnh kết tủa", colorName: "Vàng nhạt", hex: "#fef08a", sol: "Không tan", form: "2H<sub>2</sub>S + SO<sub>2</sub> → 3S↓ + 2H<sub>2</sub>O", dissolve: "Tan tốt trong dung môi hữu cơ CS<sub>2</sub> (cacbon đisunfua)." },
+      { formula: "C<sub>6</sub>H<sub>2</sub>Br<sub>3</sub>OH", en: "2,4,6-Tribromophenol", vi: "2,4,6-Tribromphenol", colorName: "Trắng", hex: "#ffffff", sol: "Không tan", form: "C<sub>6</sub>H<sub>5</sub>OH + 3Br<sub>2</sub> → C<sub>6</sub>H<sub>2</sub>Br<sub>3</sub>OH↓ + 3HBr", dissolve: "Tan trong dung dịch kiềm NaOH hoặc dung môi hữu cơ etanol, ete." }
+    ];
+
+    function renderPrecipitates() {
+      const q = document.getElementById("precipSearch").value.trim().toLowerCase();
+      const solFilter = document.getElementById("precipSolubilityFilter").value;
+      const grid = document.getElementById("precipitatesGrid");
+
+      const filtered = PRECIPITATES.filter(p => {
+        const matchSol = solFilter === "all" || p.sol === solFilter;
+        const text = `${p.formula} ${p.en} ${p.vi} ${p.colorName} ${p.form}`.toLowerCase();
+        return matchSol && (!q || text.includes(q));
+      });
+
+      document.getElementById("precipCountBadge").textContent = q || solFilter !== "all"
+        ? `Tìm thấy ${filtered.length} kết tủa phù hợp`
+        : "Tra cứu theo tên, màu sắc hoặc tính chất tan";
+
+      grid.innerHTML = filtered.map((p, idx) => `
+        <article class="cosmic-glass rounded-2xl border p-4 shadow-md hover:border-cyan-400/45 transition flex flex-col justify-between space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-mono text-indigo-300/60">#${idx + 1}</span>
+              <h3 class="text-xl font-extrabold font-mono text-white">${p.formula}</h3>
+              <div class="text-sm font-semibold text-cyan-300">${p.en}</div>
+              <div class="text-xs text-indigo-200/75">${p.vi}</div>
+            </div>
+            <div class="text-right space-y-1 shrink-0">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#090b16]/80 text-indigo-100 border border-indigo-400/30">
+                <span class="w-3 h-3 rounded-full border border-white/40" style="background-color:${p.hex};"></span>
+                ${p.colorName}
+              </span>
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold ${p.sol === 'Lưỡng tính' ? 'bg-amber-500/20 text-amber-200 border border-amber-400/30' : p.sol === 'Ít tan' ? 'bg-sky-500/20 text-sky-200 border border-sky-400/30' : 'bg-rose-500/20 text-rose-200 border border-rose-400/30'}">
+                  ${p.sol}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs border-t border-indigo-400/20 pt-2.5">
+            <div class="bg-indigo-950/60 p-2.5 rounded-xl border border-indigo-400/25">
+              <span class="font-bold text-cyan-300 block mb-0.5">⚗️ Phản ứng tạo thành:</span>
+              <span class="font-mono text-indigo-100">${p.form}</span>
+            </div>
+            <div class="bg-[#090b16]/75 p-2.5 rounded-xl border border-indigo-400/20">
+              <span class="font-bold text-fuchsia-300 block mb-0.5">💧 Cách hòa tan kết tủa:</span>
+              <span class="text-indigo-200/85 leading-relaxed">${p.dissolve}</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("precipSearch").addEventListener("input", renderPrecipitates);
+    document.getElementById("precipSolubilityFilter").addEventListener("change", renderPrecipitates);
+
+    /* ------------------------------------------------------------
+       5. 30 COORDINATION COMPLEXES RENDERING (DARK COSMIC CARDS)
+       ------------------------------------------------------------ */
+    const COMPLEXES = [
+      { formula: "[Cu(NH<sub>3</sub>)<sub>4</sub>](OH)<sub>2</sub>", en: "Tetraamminecopper(II) hydroxide (Schweizer's reagent)", vi: "Nước Schweizer (hòa tan được xenlulozơ)", color: "Xanh lam thẫm", eq: "Cu(OH)<sub>2</sub> + 4NH<sub>3</sub> → [Cu(NH<sub>3</sub>)<sub>4</sub>](OH)<sub>2</sub>" },
+      { formula: "[Ag(NH<sub>3</sub>)<sub>2</sub>]OH", en: "Diamminesilver(I) hydroxide (Tollens' reagent)", vi: "Thuốc thử Tollens (phản ứng tráng bạc)", color: "Không màu", eq: "AgNO<sub>3</sub> + 3NH<sub>3</sub> + H<sub>2</sub>O → [Ag(NH<sub>3</sub>)<sub>2</sub>]OH + NH<sub>4</sub>NO<sub>3</sub>" },
+      { formula: "[Zn(NH<sub>3</sub>)<sub>4</sub>](OH)<sub>2</sub>", en: "Tetraamminezinc(II) hydroxide", vi: "Phức chất amin của kẽm", color: "Không màu", eq: "Zn(OH)<sub>2</sub> + 4NH<sub>3</sub> → [Zn(NH<sub>3</sub>)<sub>4</sub>](OH)<sub>2</sub>" },
+      { formula: "Na[Al(OH)<sub>4</sub>]", en: "Sodium tetrahydroxoaluminate", vi: "Natri tetrahiđroxoaluminat", color: "Không màu", eq: "Al(OH)<sub>3</sub> + NaOH → Na[Al(OH)<sub>4</sub>]" },
+      { formula: "Na<sub>2</sub>[Zn(OH)<sub>4</sub>]", en: "Sodium tetrahydroxozincate", vi: "Natri tetrahiđroxozincat", color: "Không màu", eq: "Zn(OH)<sub>2</sub> + 2NaOH → Na<sub>2</sub>[Zn(OH)<sub>4</sub>]" },
+      { formula: "[Fe(SCN)]<sup>2+</sup>", en: "Pentaaquathiocyanatoiron(III) ion", vi: "Phức sắt(III) thioxianat (nhận biết Fe<sup>3+</sup>)", color: "Đỏ máu đặc trưng", eq: "FeCl<sub>3</sub> + KSCN → [Fe(SCN)]Cl<sub>2</sub> + KCl" },
+      { formula: "K<sub>4</sub>[Fe(CN)<sub>6</sub>]", en: "Potassium ferrocyanide", vi: "Kali hexaxianoferat(II) (Thuốc thử vàng)", color: "Vàng nhạt", eq: "FeSO<sub>4</sub> + 6KCN → K<sub>4</sub>[Fe(CN)<sub>6</sub>] + K<sub>2</sub>SO<sub>4</sub>" },
+      { formula: "K<sub>3</sub>[Fe(CN)<sub>6</sub>]", en: "Potassium ferricyanide", vi: "Kali hexaxianoferat(III) (Thuốc thử đỏ)", color: "Đỏ cam", eq: "2K<sub>4</sub>[Fe(CN)<sub>6</sub>] + Cl<sub>2</sub> → 2K<sub>3</sub>[Fe(CN)<sub>6</sub>] + 2KCl" },
+      { formula: "Fe<sub>4</sub>[Fe(CN)<sub>6</sub>]<sub>3</sub>", en: "Iron(III) hexacyanoferrate(II) (Prussian Blue)", vi: "Phức xanh Phổ (Xanh Berlin)", color: "Xanh dương đậm", eq: "4FeCl<sub>3</sub> + 3K<sub>4</sub>[Fe(CN)<sub>6</sub>] → Fe<sub>4</sub>[Fe(CN)<sub>6</sub>]<sub>3</sub>↓ + 12KCl" },
+      { formula: "[CuCl<sub>4</sub>]<sup>2-</sup>", en: "Tetrachlorocuprate(II) ion", vi: "Ion tetraclorocuprat(II)", color: "Vàng lục", eq: "CuCl<sub>2</sub> + 2HCl<sub>(đặc)</sub> → H<sub>2</sub>[CuCl<sub>4</sub>]" },
+      { formula: "[Co(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>", en: "Hexaaquacobalt(II) ion", vi: "Ion phức nước của Coban(II)", color: "Hồng đỏ", eq: "CoCl<sub>2</sub> + 6H<sub>2</sub>O → [Co(H<sub>2</sub>O)<sub>6</sub>]Cl<sub>2</sub>" },
+      { formula: "[CoCl<sub>4</sub>]<sup>2-</sup>", en: "Tetrachlorocobaltate(II) ion", vi: "Ion tetraclorocobaltat(II) (chỉ thị độ ẩm)", color: "Xanh dương", eq: "[Co(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> + 4Cl<sup>-</sup> ⇌ [CoCl<sub>4</sub>]<sup>2-</sup> + 6H<sub>2</sub>O" },
+      { formula: "[Ni(NH<sub>3</sub>)<sub>6</sub>]<sup>2+</sup>", en: "Hexaamminenickel(II) ion", vi: "Phức amin của Niken(II)", color: "Xanh tím", eq: "Ni(OH)<sub>2</sub> + 6NH<sub>3</sub> → [Ni(NH<sub>3</sub>)<sub>6</sub>](OH)<sub>2</sub>" },
+      { formula: "[Ni(DMG)<sub>2</sub>]", en: "Bis(dimethylglyoximato)nickel(II)", vi: "Phức Niken đimetylglioximat (nhận biết Ni<sup>2+</sup>)", color: "Đỏ tươi", eq: "Ni<sup>2+</sup> + 2C<sub>4</sub>H<sub>8</sub>N<sub>2</sub>O<sub>2</sub> + 2OH<sup>-</sup> → [Ni(C<sub>4</sub>H<sub>7</sub>N<sub>2</sub>O<sub>2</sub>)<sub>2</sub>]↓ + 2H<sub>2</sub>O" },
+      { formula: "[Pt(NH<sub>3</sub>)<sub>2</sub>Cl<sub>2</sub>]", en: "Cisplatin (Diamminedichloroplatinum(II))", vi: "Thuốc hóa trị ung thư Cisplatin", color: "Vàng tươi", eq: "K<sub>2</sub>[PtCl<sub>4</sub>] + 2NH<sub>3</sub> → cis-[Pt(NH<sub>3</sub>)<sub>2</sub>Cl<sub>2</sub>] + 2KCl" },
+      { formula: "H[AuCl<sub>4</sub>]", en: "Chloroauric acid", vi: "Axit tetracloroauric (hòa tan vàng trong nước cường toan)", color: "Vàng cam", eq: "Au + HNO<sub>3</sub> + 4HCl → H[AuCl<sub>4</sub>] + NO↑ + 2H<sub>2</sub>O" },
+      { formula: "Na<sub>3</sub>[Ag(S<sub>2</sub>O<sub>3</sub>)<sub>2</sub>]", en: "Sodium dithiosulfatoargentate(I)", vi: "Phức bạc thiosunfat (hiện ảnh phim cổ điển)", color: "Không màu", eq: "AgBr + 2Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> → Na<sub>3</sub>[Ag(S<sub>2</sub>O<sub>3</sub>)<sub>2</sub>] + NaBr" },
+      { formula: "[Cu(C<sub>4</sub>H<sub>4</sub>O<sub>6</sub>)<sub>2</sub>]<sup>2-</sup>", en: "Bis(tartrato)cuprate(II) (Fehling's complex)", vi: "Phức đồng tactrat (Thuốc thử Fehling)", color: "Xanh lam đậm", eq: "CuSO<sub>4</sub> + 2KNaC<sub>4</sub>H<sub>4</sub>O<sub>6</sub> → K<sub>2</sub>[Cu(C<sub>4</sub>H<sub>4</sub>O<sub>6</sub>)<sub>2</sub>] + Na<sub>2</sub>SO<sub>4</sub>" },
+      { formula: "[Cu(C<sub>3</sub>H<sub>7</sub>O<sub>3</sub>)<sub>2</sub>]", en: "Copper(II) glycerolate", vi: "Phức đồng(II) glixerolat (nhận biết ancol đa chức)", color: "Xanh lam thẫm", eq: "Cu(OH)<sub>2</sub> + 2C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub> → [Cu(C<sub>3</sub>H<sub>7</sub>O<sub>3</sub>)<sub>2</sub>] + 2H<sub>2</sub>O" },
+      { formula: "Na[Cr(OH)<sub>4</sub>]", en: "Sodium tetrahydroxochromate(III)", vi: "Natri tetrahiđroxocromat(III)", color: "Xanh lục đậm", eq: "Cr(OH)<sub>3</sub> + NaOH → Na[Cr(OH)<sub>4</sub>]" },
+      { formula: "[Cr(NH<sub>3</sub>)<sub>6</sub>]Cl<sub>3</sub>", en: "Hexaamminechromium(III) chloride", vi: "Hexaamin crom(III) clorua", color: "Vàng cam", eq: "CrCl<sub>3</sub> + 6NH<sub>3(lỏng)</sub> → [Cr(NH<sub>3</sub>)<sub>6</sub>]Cl<sub>3</sub>" },
+      { formula: "K<sub>2</sub>[HgI<sub>4</sub>]", en: "Potassium tetraiodomercurate(II) (Nessler's reagent)", vi: "Thuốc thử Nessler (nhận biết ion amoni NH<sub>4</sub><sup>+</sup>)", color: "Vàng nhạt", eq: "HgI<sub>2</sub> + 2KI → K<sub>2</sub>[HgI<sub>4</sub>]" },
+      { formula: "H[BF<sub>4</sub>]", en: "Tetrafluoroboric acid", vi: "Axit tetrafloroboric (siêu axit)", color: "Không màu", eq: "H<sub>3</sub>BO<sub>3</sub> + 4HF → H[BF<sub>4</sub>] + 3H<sub>2</sub>O" },
+      { formula: "H<sub>2</sub>[SiF<sub>6</sub>]", en: "Hexafluorosilicic acid", vi: "Axit hexaflorosilixic (khắc thủy tinh bằng HF)", color: "Không màu", eq: "SiO<sub>2</sub> + 6HF → H<sub>2</sub>[SiF<sub>6</sub>] + 2H<sub>2</sub>O" },
+      { formula: "K<sub>3</sub>[Fe(C<sub>2</sub>O<sub>4</sub>)<sub>3</sub>]", en: "Potassium ferrioxalate", vi: "Kali trioxalatoferat(III) (phức nhạy sáng)", color: "Xanh ngọc lục bảo", eq: "FeCl<sub>3</sub> + 3K<sub>2</sub>C<sub>2</sub>O<sub>4</sub> → K<sub>3</sub>[Fe(C<sub>2</sub>O<sub>4</sub>)<sub>3</sub>] + 3KCl" },
+      { formula: "Na[Ag(CN)<sub>2</sub>]", en: "Sodium dicyanoargentate(I)", vi: "Phức bạc xianua (tách bạc từ quặng)", color: "Không màu", eq: "4Ag + 8NaCN + O<sub>2</sub> + 2H<sub>2</sub>O → 4Na[Ag(CN)<sub>2</sub>] + 4NaOH" },
+      { formula: "Na[Au(CN)<sub>2</sub>]", en: "Sodium dicyanoaurate(I)", vi: "Phức vàng xianua (tách vàng bằng phương pháp xianua)", color: "Không màu", eq: "4Au + 8NaCN + O<sub>2</sub> + 2H<sub>2</sub>O → 4Na[Au(CN)<sub>2</sub>] + 4NaOH" },
+      { formula: "Heme (Fe<sup>2+</sup>-Porphyrin)", en: "Hemoglobin Heme Complex", vi: "Phức nhân Heme trong hồng cầu vận chuyển O<sub>2</sub>", color: "Đỏ tươi (khi gắn O<sub>2</sub>)", eq: "Fe<sup>2+</sup> + Protoporphyrin IX → Heme B (trong Hemoglobin)" },
+      { formula: "Chlorophyll (Mg<sup>2+</sup>-Chlorin)", en: "Magnesium Chlorophyll Complex", vi: "Phức chất diệp lục tố (quang hợp ở thực vật)", color: "Xanh lục", eq: "Mg<sup>2+</sup> + Vòng Chlorin → Chlorophyll a / b" },
+      { formula: "Cobalamin (Co<sup>3+</sup>-Corrin)", en: "Vitamin B12 Complex", vi: "Phức chất Coban tự nhiên duy nhất trong cơ thể", color: "Đỏ hồng", eq: "Co<sup>3+</sup> + Vòng Corrin + Phối tử → Vitamin B<sub>12</sub>" }
+    ];
+
+    function renderComplexes() {
+      const q = document.getElementById("complexSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("complexesGrid");
+      const filtered = COMPLEXES.filter(c => {
+        const text = `${c.formula} ${c.en} ${c.vi} ${c.color} ${c.eq}`.toLowerCase();
+        return !q || text.includes(q);
+      });
+
+      grid.innerHTML = filtered.map((c, i) => `
+        <article class="cosmic-glass rounded-2xl border p-4 sm:p-5 shadow-md hover:border-fuchsia-400/45 transition space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-mono text-indigo-300/60">Phức #${i + 1}</span>
+              <h3 class="text-lg sm:text-xl font-extrabold font-mono text-cyan-300">${c.formula}</h3>
+              <div class="text-sm font-semibold text-white mt-0.5">${c.en}</div>
+              <div class="text-xs text-indigo-200/75">${c.vi}</div>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/30">
+              🎨 ${c.color}
+            </span>
+          </div>
+          <div class="bg-[#090b16]/75 p-3 rounded-xl border border-indigo-400/25 text-xs">
+            <span class="font-bold text-indigo-300 block mb-1">Phản ứng tạo phức:</span>
+            <div class="font-mono text-indigo-100 font-medium leading-relaxed">${c.eq}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("complexSearch").addEventListener("input", renderComplexes);
+
+    /* ------------------------------------------------------------
+       6. 22 POLYMERS RENDERING (DARK COSMIC CARDS)
+       ------------------------------------------------------------ */
+    const POLYMERS = [
+      { type: "Plastic", typeVi: "Chất dẻo / Nhựa", en: "Polyethylene (PE)", vi: "Nhựa PE (Túi nilon, màng bọc thực phẩm)", unit: "(-CH<sub>2</sub>-CH<sub>2</sub>-)<sub>n</sub>", eq: "nCH<sub>2</sub>=CH<sub>2</sub> —(t°, p, xt)→ (-CH<sub>2</sub>-CH<sub>2</sub>-)<sub>n</sub>", app: "Sản xuất túi nilon, chai lọ nhựa dẻo, ống dẫn nước." },
+      { type: "Plastic", typeVi: "Chất dẻo / Nhựa", en: "Polypropylene (PP)", vi: "Nhựa PP (Hộp đựng thực phẩm chịu nhiệt, dây thừng)", unit: "(-CH<sub>2</sub>-CH(CH<sub>3</sub>)-)<sub>n</sub>", eq: "nCH<sub>2</sub>=CH-CH<sub>3</sub> —(t°, p, xt)→ (-CH<sub>2</sub>-CH(CH<sub>3</sub>)-)<sub>n</sub>", app: "Hộp nhựa quay lò vi sóng, ống hút, bao bì dệt." },
+      { type: "Plastic", typeVi: "Chất dẻo / Nhựa", en: "Poly(vinyl chloride) (PVC)", vi: "Nhựa PVC (Ống dẫn nước, vỏ dây điện, da giả)", unit: "(-CH<sub>2</sub>-CHCl-)<sub>n</sub>", eq: "nCH<sub>2</sub>=CHCl —(t°, p, xt)→ (-CH<sub>2</sub>-CHCl-)<sub>n</sub>", app: "Ống nhựa thoát nước, vật liệu cách điện, tấm lợp." },
+      { type: "Plastic", typeVi: "Chất dẻo / Nhựa", en: "Polystyrene (PS)", vi: "Nhựa PS (Hộp xốp cách nhiệt, vỏ thiết bị điện tử)", unit: "(-CH<sub>2</sub>-CH(C<sub>6</sub>H<sub>5</sub>)-)<sub>n</sub>", eq: "nC<sub>6</sub>H<sub>5</sub>-CH=CH<sub>2</sub> —(t°, p, xt)→ (-CH<sub>2</sub>-CH(C<sub>6</sub>H<sub>5</sub>)-)<sub>n</sub>", app: "Xốp chống sốc, hộp cơm dùng một lần, đồ chơi." },
+      { type: "Plastic", typeVi: "Chất dẻo / Nhựa", en: "Poly(methyl methacrylate) (PMMA)", vi: "Thủy tinh hữu cơ Plexiglas", unit: "(-CH<sub>2</sub>-C(CH<sub>3</sub>)(COOCH<sub>3</sub>)-)<sub>n</sub>", eq: "nCH<sub>2</sub>=C(CH<sub>3</sub>)COOCH<sub>3</sub> —(t°, p, xt)→ PMMA", app: "Kính máy bay, kính bảo hộ, răng giả, bể cá trong suốt." },
+      { type: "Plastic", typeVi: "Chất dẻo / Nhựa", en: "Polytetrafluoroethylene (PTFE)", vi: "Nhựa Teflon (Lớp chống dính chảo)", unit: "(-CF<sub>2</sub>-CF<sub>2</sub>-)<sub>n</sub>", eq: "nCF<sub>2</sub>=CF<sub>2</sub> —(t°, p, xt)→ (-CF<sub>2</sub>-CF<sub>2</sub>-)<sub>n</sub>", app: "Tráng chảo chống dính, vòng đệm chịu hóa chất ăn mòn." },
+      { type: "Plastic", typeVi: "Chất dẻo / Nhựa", en: "Phenol-formaldehyde Resin (PPF)", vi: "Nhựa Bakelite (Nhựa nhiệt rắn cách điện)", unit: "(-C<sub>6</sub>H<sub>3</sub>(OH)-CH<sub>2</sub>-)<sub>n</sub>", eq: "nC<sub>6</sub>H<sub>5</sub>OH + nHCHO —(H<sup>+</sup>, t°)→ (-C<sub>6</sub>H<sub>3</sub>(OH)-CH<sub>2</sub>-)<sub>n</sub> + nH<sub>2</sub>O", app: "Ổ cắm điện, tay cầm nồi chảo cách nhiệt, bi bida." },
+      { type: "Plastic", typeVi: "Chất dẻo / Nhựa", en: "Poly(vinyl acetate) (PVA)", vi: "Keo sữa PVA", unit: "(-CH<sub>2</sub>-CH(OCOCH<sub>3</sub>)-)<sub>n</sub>", eq: "nCH<sub>2</sub>=CH-OCOCH<sub>3</sub> —(t°, p, xt)→ (-CH<sub>2</sub>-CH(OCOCH<sub>3</sub>)-)<sub>n</sub>", app: "Keo dán gỗ, giấy, hồ vải và nguyên liệu điều chế PVC." },
+      { type: "Plastic", typeVi: "Chất dẻo / Nhựa", en: "Polycarbonate (PC)", vi: "Nhựa Polycacbonat siêu bền", unit: "(-O-C<sub>6</sub>H<sub>4</sub>-C(CH<sub>3</sub>)<sub>2</sub>-C<sub>6</sub>H<sub>4</sub>-O-CO-)<sub>n</sub>", eq: "nBisphenol A + nCOCl<sub>2</sub> → Polycarbonate + 2nHCl", app: "Kính chống đạn, mũ bảo hiểm, đĩa CD/DVD, bình nước." },
+      { type: "Fiber", typeVi: "Tơ hóa học", en: "Poly(ethylene terephthalate) (PET)", vi: "Tơ Lapsan / Nhựa chai nước PET", unit: "(-OC-C<sub>6</sub>H<sub>4</sub>-COO-CH<sub>2</sub>-CH<sub>2</sub>-O-)<sub>n</sub>", eq: "nHOOC-C<sub>6</sub>H<sub>4</sub>-COOH + nHO-CH<sub>2</sub>-CH<sub>2</sub>-OH —(t°, xt)→ PET + 2nH<sub>2</sub>O", app: "Vỏ chai nước giải khát, vải polyester chống nhăn." },
+      { type: "Fiber", typeVi: "Tơ hóa học", en: "Polyacrylonitrile (PAN)", vi: "Tơ Nitron (Tơ Olon - len nhân tạo)", unit: "(-CH<sub>2</sub>-CH(CN)-)<sub>n</sub>", eq: "nCH<sub>2</sub>=CH-CN —(t°, p, xt)→ (-CH<sub>2</sub>-CH(CN)-)<sub>n</sub>", app: "Dệt áo len ấm, chăn mùa đông, sợi cacbon." },
+      { type: "Fiber", typeVi: "Tơ hóa học", en: "Polycaproamide (Nylon-6)", vi: "Tơ Capron", unit: "(-NH-(CH<sub>2</sub>)<sub>5</sub>-CO-)<sub>n</sub>", eq: "nH<sub>2</sub>N-(CH<sub>2</sub>)<sub>5</sub>-COOH —(t°)→ (-NH-(CH<sub>2</sub>)<sub>5</sub>-CO-)<sub>n</sub> + nH<sub>2</sub>O", app: "Dệt vải may mặc, lưới đánh cá, dây cáp dù." },
+      { type: "Fiber", typeVi: "Tơ hóa học", en: "Poly(hexamethylene adipamide)", vi: "Tơ Nylon-6,6", unit: "(-NH-(CH<sub>2</sub>)<sub>6</sub>-NH-CO-(CH<sub>2</sub>)<sub>4</sub>-CO-)<sub>n</sub>", eq: "nH<sub>2</sub>N-(CH<sub>2</sub>)<sub>6</sub>-NH<sub>2</sub> + nHOOC-(CH<sub>2</sub>)<sub>4</sub>-COOH —(t°)→ Nylon-6,6 + 2nH<sub>2</sub>O", app: "Dệt bít tất, vải dù, dây lốp xe, bàn chải." },
+      { type: "Fiber", typeVi: "Tơ hóa học", en: "Polyenanthamide (Nylon-7)", vi: "Tơ Enang", unit: "(-NH-(CH<sub>2</sub>)<sub>6</sub>-CO-)<sub>n</sub>", eq: "nH<sub>2</sub>N-(CH<sub>2</sub>)<sub>6</sub>-COOH —(t°)→ (-NH-(CH<sub>2</sub>)<sub>6</sub>-CO-)<sub>n</sub> + nH<sub>2</sub>O", app: "Sợi dệt kỹ thuật có độ bền cơ học cao." },
+      { type: "Fiber", typeVi: "Tơ hóa học", en: "Viscose Rayon", vi: "Tơ Visco (Tơ bán tổng hợp từ xenlulozơ)", unit: "[C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub>", eq: "Xenlulozơ + NaOH + CS<sub>2</sub> → Dung dịch Visco —(H<sub>2</sub>SO<sub>4</sub>)→ Tơ Visco", app: "Vải may mặc thoáng mát, mềm mại như lụa." },
+      { type: "Fiber", typeVi: "Tơ hóa học", en: "Cellulose Acetate", vi: "Tơ Xenlulozơ axetat", unit: "[C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OCOCH<sub>3</sub>)<sub>3</sub>]<sub>n</sub>", eq: "[C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub> + 3n(CH<sub>3</sub>CO)<sub>2</sub>O → Tơ axetat + 3nCH<sub>3</sub>COOH", app: "Vải lụa nhân tạo bóng đẹp, đầu lọc thuốc lá." },
+      { type: "Rubber", typeVi: "Cao su", en: "Natural Rubber (cis-Polyisoprene)", vi: "Cao su thiên nhiên (Mủ cây cao su)", unit: "(-CH<sub>2</sub>-C(CH<sub>3</sub>)=CH-CH<sub>2</sub>-)<sub>n</sub>", eq: "Tổng hợp sinh học trong cây Hevea brasiliensis từ Isoprene", app: "Lốp xe, găng tay y tế, nệm cao su đàn hồi." },
+      { type: "Rubber", typeVi: "Cao su", en: "Polybutadiene (Buna Rubber)", vi: "Cao su Buna", unit: "(-CH<sub>2</sub>-CH=CH-CH<sub>2</sub>-)<sub>n</sub>", eq: "nCH<sub>2</sub>=CH-CH=CH<sub>2</sub> —(Na, t°, p)→ (-CH<sub>2</sub>-CH=CH-CH<sub>2</sub>-)<sub>n</sub>", app: "Chế tạo săm lốp xe, băng tải cao su." },
+      { type: "Rubber", typeVi: "Cao su", en: "Styrene-Butadiene Rubber (SBR)", vi: "Cao su Buna-S (đồng trùng hợp với Stiren)", unit: "(-CH<sub>2</sub>-CH=CH-CH<sub>2</sub>-CH<sub>2</sub>-CH(C<sub>6</sub>H<sub>5</sub>)-)<sub>n</sub>", eq: "nCH<sub>2</sub>=CH-CH=CH<sub>2</sub> + nC<sub>6</sub>H<sub>5</sub>CH=CH<sub>2</sub> —(t°, p, xt)→ Cao su Buna-S", app: "Lốp ô tô chịu mài mòn cao, đế giày." },
+      { type: "Rubber", typeVi: "Cao su", en: "Nitrile Butadiene Rubber (NBR)", vi: "Cao su Buna-N (chống dầu mỡ tốt)", unit: "(-CH<sub>2</sub>-CH=CH-CH<sub>2</sub>-CH<sub>2</sub>-CH(CN)-)<sub>n</sub>", eq: "nCH<sub>2</sub>=CH-CH=CH<sub>2</sub> + nCH<sub>2</sub>=CH-CN —(t°, p, xt)→ Cao su Buna-N", app: "Ống dẫn xăng dầu, găng tay chống hóa chất." },
+      { type: "Rubber", typeVi: "Cao su", en: "Polychloroprene (Neoprene)", vi: "Cao su Cloropren (Chống cháy, chịu dầu)", unit: "(-CH<sub>2</sub>-CCl=CH-CH<sub>2</sub>-)<sub>n</sub>", eq: "nCH<sub>2</sub>=CCl-CH=CH<sub>2</sub> —(t°, p, xt)→ (-CH<sub>2</sub>-CCl=CH-CH<sub>2</sub>-)<sub>n</sub>", app: "Đồ lặn biển, vỏ bọc cáp điện chống cháy, gioăng." },
+      { type: "Rubber", typeVi: "Cao su", en: "Synthetic Polyisoprene", vi: "Cao su Isopren tổng hợp", unit: "(-CH<sub>2</sub>-C(CH<sub>3</sub>)=CH-CH<sub>2</sub>-)<sub>n</sub>", eq: "nCH<sub>2</sub>=C(CH<sub>3</sub>)-CH=CH<sub>2</sub> —(t°, p, xt)→ (-CH<sub>2</sub>-C(CH<sub>3</sub>)=CH-CH<sub>2</sub>-)<sub>n</sub>", app: "Thay thế cao su thiên nhiên trong sản xuất lốp xe." }
+    ];
+
+    let activePolyType = "all";
+
+    function renderPolymers() {
+      const grid = document.getElementById("polymersGrid");
+      const list = POLYMERS.filter(p => activePolyType === "all" || p.type === activePolyType);
+
+      grid.innerHTML = list.map((p, i) => `
+        <article class="cosmic-glass rounded-2xl border p-4 sm:p-5 shadow-md hover:border-cyan-400/45 transition space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-mono text-indigo-300/60">Polymer #${i + 1}</span>
+              <h3 class="text-lg font-extrabold text-white">${p.en}</h3>
+              <div class="text-xs font-medium text-cyan-300">${p.vi}</div>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold ${p.type === 'Plastic' ? 'bg-sky-500/20 text-sky-200 border border-sky-400/30' : p.type === 'Fiber' ? 'bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/30' : 'bg-amber-500/20 text-amber-200 border border-amber-400/30'}">
+              ${p.typeVi}
+            </span>
+          </div>
+
+          <div class="text-xs bg-[#090b16]/75 px-3 py-2 rounded-xl border border-indigo-400/20">
+            <span class="text-indigo-300/80 font-semibold">Mắt xích: </span>
+            <span class="font-mono font-bold text-indigo-100">${p.unit}</span>
+          </div>
+
+          <div class="text-xs bg-indigo-950/60 p-3 rounded-xl border border-indigo-400/25">
+            <span class="font-bold text-cyan-300 block mb-0.5">Phương trình điều chế:</span>
+            <div class="font-mono text-indigo-100 leading-relaxed">${p.eq}</div>
+          </div>
+
+          <div class="text-xs text-indigo-200/85">
+            <strong class="text-white">Ứng dụng:</strong> ${p.app}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".poly-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activePolyType = btn.dataset.ptype;
+        document.querySelectorAll(".poly-filter-btn").forEach(b => {
+          b.className = b === btn
+            ? "poly-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white"
+            : "poly-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#090b16]/75 text-indigo-200 border border-indigo-400/25 hover:bg-indigo-900/50";
+        });
+        renderPolymers();
+      });
+    });
+
+    /* ------------------------------------------------------------
+       7. PART A: CHEM-GRID PUZZLE MINI-GAME (DARK COSMIC TILES)
+       ------------------------------------------------------------ */
+    const TARGET_RECIPES = [
+      { key: "Na+OH", formula: "NaOH", vi: "Natri hiđroxit", tiles: ["Na", "OH"] },
+      { key: "H+Cl", formula: "HCl", vi: "Axit clohiđric", tiles: ["H", "Cl"] },
+      { key: "H2+SO4", formula: "H<sub>2</sub>SO<sub>4</sub>", vi: "Axit sunfuric", tiles: ["H<sub>2</sub>", "SO<sub>4</sub>"] },
+      { key: "Cu+SO4", formula: "CuSO<sub>4</sub>", vi: "Đồng(II) sunfat", tiles: ["Cu", "SO<sub>4</sub>"] },
+      { key: "Ag+NO3", formula: "AgNO<sub>3</sub>", vi: "Bạc nitrat", tiles: ["Ag", "NO<sub>3</sub>"] },
+      { key: "Ba+Cl2", formula: "BaCl<sub>2</sub>", vi: "Bari clorua", tiles: ["Ba", "Cl<sub>2</sub>"] },
+      { key: "Fe+Cl3", formula: "FeCl<sub>3</sub>", vi: "Sắt(III) clorua", tiles: ["Fe", "Cl<sub>3</sub>"] },
+      { key: "Ca+CO3", formula: "CaCO<sub>3</sub>", vi: "Canxi cacbonat", tiles: ["Ca", "CO<sub>3</sub>"] },
+      { key: "K+MnO4", formula: "KMnO<sub>4</sub>", vi: "Kali pemanganat", tiles: ["K", "MnO<sub>4</sub>"] },
+      { key: "N+H3", formula: "NH<sub>3</sub>", vi: "Amoniac", tiles: ["N", "H<sub>3</sub>"] },
+      { key: "Al+Cl3", formula: "AlCl<sub>3</sub>", vi: "Nhôm clorua", tiles: ["Al", "Cl<sub>3</sub>"] },
+      { key: "Zn+SO4", formula: "ZnSO<sub>4</sub>", vi: "Kẽm sunfat", tiles: ["Zn", "SO<sub>4</sub>"] }
+    ];
+
+    const TILE_POOL = [
+      "Na", "OH", "H", "Cl", "H<sub>2</sub>", "SO<sub>4</sub>", "Cu", "Ag",
+      "NO<sub>3</sub>", "Ba", "Cl<sub>2</sub>", "Fe", "Cl<sub>3</sub>", "Ca",
+      "CO<sub>3</sub>", "K", "MnO<sub>4</sub>", "N", "H<sub>3</sub>", "Al", "Zn"
+    ];
+
+    let gridTiles = [];
+    let selectedIndices = [];
+    let unlockedSet = new Set();
+    let gameScore = 0;
+
+    function initChemGrid() {
+      // Seed guaranteed solvable pairs + random ions on a 5x5 grid (25 cells)
+      const base = [
+        "Na", "OH", "Cu", "SO<sub>4</sub>", "Ag",
+        "H", "Cl", "Fe", "Cl<sub>3</sub>", "NO<sub>3</sub>",
+        "H<sub>2</sub>", "SO<sub>4</sub>", "Ba", "Cl<sub>2</sub>", "K",
+        "Ca", "CO<sub>3</sub>", "Al", "Cl<sub>3</sub>", "MnO<sub>4</sub>",
+        "N", "H<sub>3</sub>", "Zn", "SO<sub>4</sub>", "OH"
+      ];
+      // Shuffle gently while preserving adjacency opportunities
+      gridTiles = base.sort(() => Math.random() - 0.5);
+      selectedIndices = [];
+      renderChemGrid();
+      renderTargetRecipes();
+    }
+
+    function isAdjacent(idxA, idxB) {
+      const r1 = Math.floor(idxA / 5), c1 = idxA % 5;
+      const r2 = Math.floor(idxB / 5), c2 = idxB % 5;
+      return Math.abs(r1 - r2) <= 1 && Math.abs(c1 - c2) <= 1 && idxA !== idxB;
+    }
+
+    function toggleGridCell(idx) {
+      const existingPos = selectedIndices.indexOf(idx);
+      if (existingPos !== -1) {
+        // Deselect from this point onward
+        selectedIndices = selectedIndices.slice(0, existingPos);
+      } else {
+        if (selectedIndices.length === 0 || isAdjacent(selectedIndices[selectedIndices.length - 1], idx)) {
+          selectedIndices.push(idx);
+        } else {
+          document.getElementById("gameFeedback").innerHTML = `<span class="text-amber-600">⚠️ Hãy chọn ô nằm liền kề (ngang, dọc hoặc chéo) với ô trước đó!</span>`;
+          return;
+        }
+      }
+      renderChemGrid();
+    }
+
+    function clearTileSelection() {
+      selectedIndices = [];
+      renderChemGrid();
+    }
+
+    function submitTileChain() {
+      if (selectedIndices.length < 2) {
+        document.getElementById("gameFeedback").innerHTML = `<span class="text-amber-600">⚠️ Chọn ít nhất 2 ô liền kề để ghép chất!</span>`;
+        return;
+      }
+      const chosenTokens = selectedIndices.map(i => gridTiles[i]);
+      const match = TARGET_RECIPES.find(r =>
+        r.tiles.length === chosenTokens.length &&
+        r.tiles.every((t, idx) => t === chosenTokens[idx])
+      );
+
+      if (match) {
+        gameScore += 100;
+        unlockedSet.add(match.key);
+        document.getElementById("gameScore").textContent = gameScore;
+        document.getElementById("gameFeedback").innerHTML = `<span class="text-emerald-700 font-bold">🎉 Tuyệt vời! Bạn đã tổng hợp thành công ${match.formula} (${match.vi}) (+100 điểm)!</span>`;
+        // Replace used tiles with fresh ones
+        selectedIndices.forEach(i => {
+          gridTiles[i] = TILE_POOL[Math.floor(Math.random() * TILE_POOL.length)];
+        });
+        selectedIndices = [];
+        renderChemGrid();
+        renderTargetRecipes();
+      } else {
+        document.getElementById("gameFeedback").innerHTML = `<span class="text-rose-600">❌ Tổ hợp chưa đúng quy tắc hóa trị. Hãy thử lại nhé!</span>`;
+        selectedIndices = [];
+        renderChemGrid();
+      }
+    }
+
+    function renderChemGrid() {
+      const box = document.getElementById("chemTileGrid");
+      box.innerHTML = gridTiles.map((label, idx) => {
+        const order = selectedIndices.indexOf(idx);
+        const isSel = order !== -1;
+        return `
+          <button type="button" onclick="toggleGridCell(${idx})" class="h-14 sm:h-16 rounded-2xl border font-mono font-bold text-sm sm:text-base flex flex-col items-center justify-center transition shadow-md ${isSel ? 'bg-gradient-to-br from-cyan-500 to-indigo-600 text-white border-cyan-300 scale-105 shadow-[0_0_18px_rgba(34,211,238,0.45)]' : 'bg-[#090b16]/85 text-indigo-100 border-indigo-400/30 hover:border-cyan-400 hover:bg-indigo-900/50'}">
+            <span>${label}</span>
+            ${isSel ? `<span class="text-[9px] font-sans opacity-90">#${order + 1}</span>` : ''}
+          </button>
+        `;
+      }).join("");
+
+      const chainEl = document.getElementById("selectedTileChain");
+      chainEl.innerHTML = selectedIndices.length
+        ? selectedIndices.map(i => gridTiles[i]).join(" + ")
+        : "—";
+    }
+
+    function renderTargetRecipes() {
+      document.getElementById("unlockedCountBadge").textContent = unlockedSet.size > 0 ? `Đã mở khóa: ${unlockedSet.size}` : "Bộ sưu tập";
+      const list = document.getElementById("targetRecipesList");
+      list.innerHTML = TARGET_RECIPES.map(r => {
+        const done = unlockedSet.has(r.key);
+        return `
+          <div class="px-2.5 py-2 rounded-xl border flex items-center justify-between ${done ? 'bg-cyan-500/20 border-cyan-400/45 text-cyan-100' : 'bg-[#13172d]/80 border-indigo-400/20 text-indigo-200/75'}">
+            <div>
+              <div class="font-mono font-bold text-xs">${r.formula}</div>
+              <div class="text-[10px] opacity-80">${r.vi}</div>
+            </div>
+            <span>${done ? '✅' : '🔒'}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ------------------------------------------------------------
+       8. PART B: VIRTUAL CHEMISTRY LAB (DARK COSMIC PRESETS)
+       ------------------------------------------------------------ */
+    const LAB_EXPERIMENTS = [
+      { id: 1, r1: "CuSO4", r2: "NaOH", en: "Copper(II) Sulfate + Sodium Hydroxide", vi: "Đồng(II) sunfat + Natri hiđroxit", eq: "CuSO<sub>4</sub> + 2NaOH → Cu(OH)<sub>2</sub>↓ + Na<sub>2</sub>SO<sub>4</sub>", liquid: "#e0f2fe", precipColor: "#2563eb", precipH: "26px", gas: false, vapor: false, obs: "Xuất hiện kết tủa keo màu xanh lam đặc trưng của Cu(OH)<sub>2</sub> lắng xuống đáy ống nghiệm." },
+      { id: 2, r1: "FeCl3", r2: "NaOH", en: "Iron(III) Chloride + Sodium Hydroxide", vi: "Sắt(III) clorua + Natri hiđroxit", eq: "FeCl<sub>3</sub> + 3NaOH → Fe(OH)<sub>3</sub>↓ + 3NaCl", liquid: "#f8fafc", precipColor: "#9a3412", precipH: "28px", gas: false, vapor: false, obs: "Tạo kết tủa màu nâu đỏ đặc trưng của Fe(OH)<sub>3</sub>." },
+      { id: 3, r1: "FeCl3", r2: "KSCN", en: "Iron(III) Chloride + Potassium Thiocyanate", vi: "Nhận biết ion Fe<sup>3+</sup> bằng KSCN", eq: "FeCl<sub>3</sub> + 3KSCN → Fe(SCN)<sub>3</sub> + 3KCl", liquid: "#991b1b", precipColor: "transparent", precipH: "0px", gas: false, vapor: false, obs: "Dung dịch chuyển ngay sang màu đỏ máu rực rỡ do tạo phức sắt(III) thioxianat." },
+      { id: 4, r1: "AgNO3", r2: "HCl", en: "Silver Nitrate + Hydrochloric Acid", vi: "Nhận biết ion Cl<sup>-</sup> bằng AgNO<sub>3</sub>", eq: "AgNO<sub>3</sub> + HCl → AgCl↓ + HNO<sub>3</sub>", liquid: "#f8fafc", precipColor: "#ffffff", precipH: "24px", gas: false, vapor: false, obs: "Xuất hiện kết tủa trắng vón cục của AgCl không tan trong axit mạnh." },
+      { id: 5, r1: "BaCl2", r2: "H2SO4", en: "Barium Chloride + Sulfuric Acid", vi: "Nhận biết ion SO<sub>4</sub><sup>2-</sup> bằng BaCl<sub>2</sub>", eq: "BaCl<sub>2</sub> + H<sub>2</sub>SO<sub>4</sub> → BaSO<sub>4</sub>↓ + 2HCl", liquid: "#f8fafc", precipColor: "#f1f5f9", precipH: "26px", gas: false, vapor: false, obs: "Xuất hiện kết tủa trắng mịn BaSO<sub>4</sub> bền vững trong cả axit và kiềm." },
+      { id: 6, r1: "CaCO3", r2: "HCl", en: "Calcium Carbonate + Hydrochloric Acid", vi: "Đá vôi tan trong axit HCl", eq: "CaCO<sub>3</sub> + 2HCl → CaCl<sub>2</sub> + CO<sub>2</sub>↑ + H<sub>2</sub>O", liquid: "#f1f5f9", precipColor: "transparent", precipH: "0px", gas: true, vapor: false, obs: "Đá vôi tan dần, sủi bọt khí CO<sub>2</sub> không màu thoát ra mạnh mẽ." },
+      { id: 7, r1: "Al", r2: "NaOH", en: "Aluminium + Sodium Hydroxide Solution", vi: "Nhôm tan trong dung dịch kiềm", eq: "2Al + 2NaOH + 2H<sub>2</sub>O → 2NaAlO<sub>2</sub> + 3H<sub>2</sub>↑", liquid: "#f8fafc", precipColor: "transparent", precipH: "0px", gas: true, vapor: true, obs: "Lớp màng oxit bị phá hủy, nhôm tan dần và giải phóng nhiều bọt khí H<sub>2</sub> kèm tỏa nhiệt." },
+      { id: 8, r1: "Cu", r2: "AgNO3", en: "Copper Wire + Silver Nitrate", vi: "Đồng đẩy Bạc ra khỏi dung dịch muối", eq: "Cu + 2AgNO<sub>3</sub> → Cu(NO<sub>3</sub>)<sub>2</sub> + 2Ag↓", liquid: "#38bdf8", precipColor: "#cbd5e1", precipH: "20px", gas: false, vapor: false, obs: "Tinh thể bạc trắng sáng bám vào dây đồng, dung dịch từ không màu chuyển sang xanh lam." },
+      { id: 9, r1: "CuSO4", r2: "NH3", en: "Copper(II) Sulfate + Excess Ammonia", vi: "Tạo phức nước Schweizer xanh thẫm", eq: "CuSO<sub>4</sub> + 4NH<sub>3</sub> → [Cu(NH<sub>3</sub>)<sub>4</sub>]SO<sub>4</sub>", liquid: "#1e3a8a", precipColor: "transparent", precipH: "0px", gas: false, vapor: false, obs: "Ban đầu tạo kết tủa xanh nhạt, sau đó kết tủa tan hết tạo dung dịch phức chất màu xanh lam thẫm." },
+      { id: 10, r1: "AlCl3", r2: "NaOH", en: "Aluminium Chloride + Excess NaOH", vi: "Tính lưỡng tính của Al(OH)<sub>3</sub>", eq: "AlCl<sub>3</sub> + 4NaOH<sub>(dư)</sub> → Na[Al(OH)<sub>4</sub>] + 3NaCl", liquid: "#f8fafc", precipColor: "transparent", precipH: "0px", gas: false, vapor: false, obs: "Xuất hiện kết tủa keo trắng Al(OH)<sub>3</sub>, sau đó tan hoàn toàn khi nhỏ dư NaOH." },
+      { id: 11, r1: "Zn", r2: "H2SO4", en: "Zinc + Dilute Sulfuric Acid", vi: "Điều chế khí Hiđro trong phòng thí nghiệm", eq: "Zn + H<sub>2</sub>SO<sub>4(loãng)</sub> → ZnSO<sub>4</sub> + H<sub>2</sub>↑", liquid: "#f1f5f9", precipColor: "transparent", precipH: "0px", gas: true, vapor: false, obs: "Viên kẽm tan dần, sủi bọt khí không màu H<sub>2</sub> bay lên." },
+      { id: 12, r1: "Phenolphtalein", r2: "NaOH", en: "Phenolphthalein + Sodium Hydroxide", vi: "Nhận biết môi trường bazơ", eq: "Phenolphtalein + OH<sup>-</sup> → Dạng quinoid (Màu hồng)", liquid: "#ec4899", precipColor: "transparent", precipH: "0px", gas: false, vapor: false, obs: "Dung dịch từ không màu chuyển ngay sang màu hồng cánh sen rực rỡ." },
+      { id: 13, r1: "KMnO4", r2: "HCl", en: "Potassium Permanganate + Conc. HCl", vi: "Điều chế khí Clo trong phòng thí nghiệm", eq: "2KMnO<sub>4</sub> + 16HCl<sub>(đặc)</sub> → 2KCl + 2MnCl<sub>2</sub> + 5Cl<sub>2</sub>↑ + 8H<sub>2</sub>O", liquid: "#fef9c3", precipColor: "transparent", precipH: "0px", gas: true, vapor: true, obs: "Màu tím đậm của KMnO<sub>4</sub> mất dần, thoát ra khí Cl<sub>2</sub> màu vàng lục mùi hắc." },
+      { id: 14, r1: "Fe", r2: "CuSO4", en: "Iron Nail + Copper(II) Sulfate", vi: "Đinh sắt đẩy đồng khỏi dung dịch CuSO<sub>4</sub>", eq: "Fe + CuSO<sub>4</sub> → FeSO<sub>4</sub> + Cu↓", liquid: "#bbf7d0", precipColor: "#c2410c", precipH: "18px", gas: false, vapor: false, obs: "Có lớp đồng màu đỏ bám ngoài đinh sắt, màu xanh lam của CuSO<sub>4</sub> nhạt dần sang lục nhạt." },
+      { id: 15, r1: "Na2CO3", r2: "CaCl2", en: "Sodium Carbonate + Calcium Chloride", vi: "Phản ứng làm mềm nước cứng tạm thời/vĩnh cửu", eq: "Na<sub>2</sub>CO<sub>3</sub> + CaCl<sub>2</sub> → CaCO<sub>3</sub>↓ + 2NaCl", liquid: "#f8fafc", precipColor: "#ffffff", precipH: "25px", gas: false, vapor: false, obs: "Tạo kết tủa trắng CaCO<sub>3</sub> tách các ion Ca<sup>2+</sup> ra khỏi dung dịch." },
+      { id: 16, r1: "Pb(NO3)2", r2: "KI", en: "Lead(II) Nitrate + Potassium Iodide", vi: "Phản ứng 'Mưa vàng' (Golden Rain)", eq: "Pb(NO<sub>3</sub>)<sub>2</sub> + 2KI → PbI<sub>2</sub>↓ + 2KNO<sub>3</sub>", liquid: "#fefce8", precipColor: "#eab308", precipH: "28px", gas: false, vapor: false, obs: "Xuất hiện kết tủa vàng tươi PbI<sub>2</sub>; khi đun nóng rồi làm nguội tạo các tinh thể lấp lánh như mưa vàng." },
+      { id: 17, r1: "AgNO3/NH3", r2: "Glucose", en: "Tollens' Reagent + Glucose (Silver Mirror)", vi: "Phản ứng tráng gương của Glucozơ", eq: "CH<sub>2</sub>OH[CHOH]<sub>4</sub>CHO + 2[Ag(NH<sub>3</sub>)<sub>2</sub>]OH —(t°)→ Muối amoni + 2Ag↓ + 3NH<sub>3</sub> + H<sub>2</sub>O", liquid: "#e2e8f0", precipColor: "#94a3b8", precipH: "22px", gas: false, vapor: true, obs: "Đun nhẹ thấy lớp bạc kim loại sáng bóng bám chặt vào thành ống nghiệm như gương." },
+      { id: 18, r1: "K2Cr2O7", r2: "NaOH", en: "Potassium Dichromate + Sodium Hydroxide", vi: "Cân bằng chuyển dịch Cromat – Đicromat", eq: "K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> + 2NaOH → K<sub>2</sub>CrO<sub>4</sub> + Na<sub>2</sub>CrO<sub>4</sub> + H<sub>2</sub>O", liquid: "#facc15", precipColor: "transparent", precipH: "0px", gas: false, vapor: false, obs: "Dung dịch chuyển từ màu da cam (Cr<sub>2</sub>O<sub>7</sub><sup>2-</sup>) sang màu vàng tươi (CrO<sub>4</sub><sup>2-</sup>)." },
+      { id: 19, r1: "FeSO4", r2: "KMnO4", en: "Iron(II) Sulfate + KMnO<sub>4</sub> (in H<sub>2</sub>SO<sub>4</sub>)", vi: "Chuẩn độ oxi hóa – khử bằng thuốc tím", eq: "10FeSO<sub>4</sub> + 2KMnO<sub>4</sub> + 8H<sub>2</sub>SO<sub>4</sub> → 5Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + K<sub>2</sub>SO<sub>4</sub> + 2MnSO<sub>4</sub> + 8H<sub>2</sub>O", liquid: "#fef3c7", precipColor: "transparent", precipH: "0px", gas: false, vapor: false, obs: "Màu tím của KMnO<sub>4</sub> bị mất màu ngay lập tức, dung dịch chuyển sang màu vàng nhạt của ion Fe<sup>3+</sup>." },
+      { id: 20, r1: "Cu(OH)2", r2: "Glycerol", en: "Copper(II) Hydroxide + Glycerol", vi: "Nhận biết ancol đa chức có nhóm -OH kề nhau", eq: "Cu(OH)<sub>2</sub> + 2C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub> → [Cu(C<sub>3</sub>H<sub>7</sub>O<sub>3</sub>)<sub>2</sub>] + 2H<sub>2</sub>O", liquid: "#1d4ed8", precipColor: "transparent", precipH: "0px", gas: false, vapor: false, obs: "Kết tủa xanh lam Cu(OH)<sub>2</sub> tan hết tạo dung dịch phức chất màu xanh lam thẫm trong suốt." }
+    ];
+
+    const REAGENT_LABELS = {
+      "CuSO4": "CuSO₄ (Đồng(II) sunfat)",
+      "NaOH": "NaOH (Natri hiđroxit)",
+      "FeCl3": "FeCl₃ (Sắt(III) clorua)",
+      "KSCN": "KSCN (Kali thioxianat)",
+      "AgNO3": "AgNO₃ (Bạc nitrat)",
+      "HCl": "HCl (Axit clohiđric)",
+      "BaCl2": "BaCl₂ (Bari clorua)",
+      "H2SO4": "H₂SO₄ (Axit sunfuric)",
+      "CaCO3": "CaCO₃ (Canxi cacbonat)",
+      "Al": "Al (Nhôm kim loại)",
+      "Cu": "Cu (Đồng kim loại)",
+      "NH3": "NH₃ dư (Dung dịch amoniac)",
+      "AlCl3": "AlCl₃ (Nhôm clorua)",
+      "Zn": "Zn (Kẽm kim loại)",
+      "Phenolphtalein": "Phenolphtalein (Chất chỉ thị)",
+      "KMnO4": "KMnO₄ (Kali pemanganat)",
+      "Fe": "Fe (Đinh sắt)",
+      "Na2CO3": "Na₂CO₃ (Natri cacbonat)",
+      "CaCl2": "CaCl₂ (Canxi clorua)",
+      "Pb(NO3)2": "Pb(NO₃)₂ (Chì(II) nitrat)",
+      "KI": "KI (Kali iotua)",
+      "AgNO3/NH3": "[Ag(NH₃)₂]OH (Thuốc thử Tollens)",
+      "Glucose": "C₆H₁₂O₆ (Glucozơ)",
+      "K2Cr2O7": "K₂Cr₂O₇ (Kali đicromat)",
+      "FeSO4": "FeSO₄ (Sắt(II) sunfat)",
+      "Cu(OH)2": "Cu(OH)₂ (Kết tủa xanh lam)",
+      "Glycerol": "C₃H₅(OH)₃ (Glixerol)"
+    };
+
+    function initVirtualLab() {
+      const r1Sel = document.getElementById("reagent1Select");
+      const r2Sel = document.getElementById("reagent2Select");
+      const keys = Object.keys(REAGENT_LABELS);
+      keys.forEach(k => {
+        r1Sel.add(new Option(REAGENT_LABELS[k], k));
+        r2Sel.add(new Option(REAGENT_LABELS[k], k));
+      });
+
+      const listBox = document.getElementById("experimentPresetList");
+      listBox.innerHTML = LAB_EXPERIMENTS.map(exp => `
+        <button type="button" onclick="loadExperiment(${exp.id})" id="expBtn-${exp.id}" class="exp-preset-btn w-full text-left p-3 rounded-xl border border-indigo-400/25 bg-[#090b16]/75 hover:bg-indigo-900/50 hover:border-cyan-400/45 transition flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-white">#${exp.id}. ${exp.en}</div>
+            <div class="text-[11px] text-indigo-200/70">${exp.vi}</div>
+          </div>
+          <span class="text-xs font-mono font-semibold text-cyan-300 shrink-0">Chạy ▶</span>
+        </button>
+      `).join("");
+
+      loadExperiment(1);
+    }
+
+    function loadExperiment(id) {
+      const exp = LAB_EXPERIMENTS.find(e => e.id === id);
+      if (!exp) return;
+
+      document.getElementById("reagent1Select").value = exp.r1;
+      document.getElementById("reagent2Select").value = exp.r2;
+
+      document.querySelectorAll(".exp-preset-btn").forEach(b => {
+        b.classList.toggle("border-cyan-400", b.id === `expBtn-${id}`);
+        b.classList.toggle("bg-indigo-900/60", b.id === `expBtn-${id}`);
+      });
+
+      applyLabVisuals(exp);
+    }
+
+    function runCustomMix() {
+      const a = document.getElementById("reagent1Select").value;
+      const b = document.getElementById("reagent2Select").value;
+      const found = LAB_EXPERIMENTS.find(e => (e.r1 === a && e.r2 === b) || (e.r1 === b && e.r2 === a));
+      if (found) {
+        loadExperiment(found.id);
+      } else {
+        applyLabVisuals({
+          id: "Tự chọn",
+          en: `${REAGENT_LABELS[a]} + ${REAGENT_LABELS[b]}`,
+          vi: "Hỗn hợp thử nghiệm tự chọn",
+          eq: "Không xảy ra phản ứng hóa học đặc trưng ở điều kiện thường.",
+          liquid: "#e2e8f0",
+          precipColor: "transparent",
+          precipH: "0px",
+          gas: false,
+          vapor: false,
+          obs: "Hai hóa chất này không tạo phản ứng kết tủa, bay hơi hay đổi màu rõ rệt ở nhiệt độ phòng. Hãy thử chọn cặp chất khác hoặc bấm vào danh sách thí nghiệm bên trái!"
+        });
+      }
+    }
+
+    function applyLabVisuals(exp) {
+      document.getElementById("expBadge").textContent = `Thí nghiệm #${exp.id}`;
+      document.getElementById("expTitle").textContent = exp.en;
+      document.getElementById("expViSub").textContent = exp.vi;
+      document.getElementById("expEquation").innerHTML = exp.eq;
+      document.getElementById("expObservation").innerHTML = exp.obs;
+
+      const liquid = document.getElementById("tubeLiquid");
+      const precip = document.getElementById("tubePrecipitate");
+      const bubbles = document.getElementById("tubeBubblesLayer");
+      const vapor = document.getElementById("tubeVaporLayer");
+
+      liquid.style.backgroundColor = exp.liquid;
+      precip.style.backgroundColor = exp.precipColor;
+      precip.style.height = exp.precipH;
+
+      bubbles.innerHTML = exp.gas
+        ? `<span class="gas-bubble w-2 h-2 left-3" style="animation-delay:0s"></span>
+           <span class="gas-bubble w-2.5 h-2.5 left-8" style="animation-delay:0.4s"></span>
+           <span class="gas-bubble w-1.5 h-1.5 left-12" style="animation-delay:0.8s"></span>
+           <span class="gas-bubble w-2 h-2 left-5" style="animation-delay:1.1s"></span>`
+        : "";
+
+      vapor.innerHTML = exp.vapor
+        ? `<span class="vapor-puff text-xs text-slate-400">☁️</span>
+           <span class="vapor-puff text-sm text-slate-400" style="animation-delay:0.7s">💨</span>`
+        : "";
+    }
+
+    /* ------------------------------------------------------------
+       9. 20 EVERYDAY LIFE CHEMISTRY PHENOMENA (DARK COSMIC CARDS)
+       ------------------------------------------------------------ */
+    const LIFE_PHENOMENA = [
+      { cat: "environment", catVi: "Môi trường & Đất đai", en: "Acid Rain Eroding Limestone", vi: "Mưa axit ăn mòn công trình đá vôi và tượng đá", desc: "Khí thải SO<sub>2</sub> và NO<sub>2</sub> hòa tan trong nước mưa tạo H<sub>2</sub>SO<sub>4</sub>, HNO<sub>3</sub> ăn mòn đá vôi CaCO<sub>3</sub>.", eq: "CaCO<sub>3</sub> + H<sub>2</sub>SO<sub>4</sub> → CaSO<sub>4</sub> + CO<sub>2</sub>↑ + H<sub>2</sub>O" },
+      { cat: "environment", catVi: "Môi trường & Đất đai", en: "Liming Acidic Agricultural Soil", vi: "Bón vôi khử chua cho đất phèn, đất chua", desc: "Vôi sống CaO tác dụng với nước tạo Ca(OH)<sub>2</sub> trung hòa lượng axit dư (H<sup>+</sup>) trong đất trồng.", eq: "CaO + H<sub>2</sub>O → Ca(OH)<sub>2</sub>; Ca(OH)<sub>2</sub> + 2H<sup>+</sup> → Ca<sup>2+</sup> + 2H<sub>2</sub>O" },
+      { cat: "environment", catVi: "Môi trường & Đất đai", en: "Will-o'-the-wisp Phenomenon", vi: "Hiện tượng 'Ma trơi' ngoài nghĩa địa", desc: "Photpho trong xương phân hủy tạo khí PH<sub>3</sub> và P<sub>2</sub>H<sub>4</sub>; P<sub>2</sub>H<sub>4</sub> tự bốc cháy trong không khí tạo ngọn lửa xanh lơ.", eq: "2PH<sub>3</sub> + 4O<sub>2</sub> → P<sub>2</sub>O<sub>5</sub> + 3H<sub>2</sub>O" },
+      { cat: "environment", catVi: "Môi trường & Đất đai", en: "Ammonium Fertilizer + Lime Loss", vi: "Không bón phân đạm amoni chung với vôi", desc: "Ion NH<sub>4</sub><sup>+</sup> gặp môi trường kiềm của vôi sẽ giải phóng khí NH<sub>3</sub> bay hơi, làm mất tác dụng của phân đạm.", eq: "2NH<sub>4</sub>Cl + Ca(OH)<sub>2</sub> → CaCl<sub>2</sub> + 2NH<sub>3</sub>↑ + 2H<sub>2</sub>O" },
+      { cat: "environment", catVi: "Môi trường & Đất đai", en: "Stalactite & Stalagmite Formation", vi: "Sự hình thành thạch nhũ trong hang động đá vôi", desc: "Nước chứa CO<sub>2</sub> hòa tan đá vôi thành Ca(HCO<sub>3</sub>)<sub>2</sub>; khi nhỏ giọt gặp nhiệt độ cao lại phân hủy kết tủa CaCO<sub>3</sub>.", eq: "Ca(HCO<sub>3</sub>)<sub>2</sub> ⇌ CaCO<sub>3</sub>↓ + CO<sub>2</sub>↑ + H<sub>2</sub>O" },
+      { cat: "environment", catVi: "Môi trường & Đất đai", en: "Greenhouse Effect Gases", vi: "Hiệu ứng nhà kính và biến đổi khí hậu", desc: "Các khí CO<sub>2</sub>, CH<sub>4</sub>, N<sub>2</sub>O hấp thụ bức xạ hồng ngoại phản xạ từ mặt đất, giữ nhiệt làm Trái Đất nóng lên.", eq: "C<sub>x</sub>H<sub>y</sub> + (x + y/4)O<sub>2</sub> → xCO<sub>2</sub> + (y/2)H<sub>2</sub>O" },
+      { cat: "environment", catVi: "Môi trường & Đất đai", en: "Alum Water Clarification", vi: "Đánh phèn chua làm trong nước đục", desc: "Ion Al<sup>3+</sup> trong phèn chua KAl(SO<sub>4</sub>)<sub>2</sub>·12H<sub>2</sub>O thủy phân tạo kết tủa keo Al(OH)<sub>3</sub> kéo theo bùn đất lắng xuống.", eq: "Al<sup>3+</sup> + 3H<sub>2</sub>O ⇌ Al(OH)<sub>3</sub>↓ + 3H<sup>+</sup>" },
+      { cat: "health", catVi: "Sức khỏe con người", en: "Antacid Relief with Baking Soda", vi: "Chữa đau dạ dày thừa axit bằng thuốc muối Nabica", desc: "Dạ dày tiết dư HCl gây ợ chua; uống NaHCO<sub>3</sub> giúp trung hòa bớt axit dạ dày một cách êm dịu.", eq: "NaHCO<sub>3</sub> + HCl → NaCl + CO<sub>2</sub>↑ + H<sub>2</sub>O" },
+      { cat: "health", catVi: "Sức khỏe con người", en: "Carbon Monoxide Poisoning", vi: "Ngộ độc khí CO khi đốt than trong phòng kín", desc: "Khí CO liên kết với Hemoglobin bền gấp ~200 lần O<sub>2</sub> tạo Carboxyhemoglobin, làm máu mất khả năng vận chuyển oxi.", eq: "HbO<sub>2</sub> + CO → HbCO + O<sub>2</sub>" },
+      { cat: "health", catVi: "Sức khỏe con người", en: "Silver Tarnishing ('Đánh cảm')", vi: "Dây bạc hóa đen khi 'đánh cảm' hoặc gặp trứng", desc: "Khi cơ thể mệt mỏi hoặc tiếp xúc khí H<sub>2</sub>S, bạc phản ứng với H<sub>2</sub>S và O<sub>2</sub> tạo lớp Ag<sub>2</sub>S màu đen.", eq: "4Ag + 2H<sub>2</sub>S + O<sub>2</sub> → 2Ag<sub>2</sub>S↓ + 2H<sub>2</sub>O" },
+      { cat: "health", catVi: "Sức khỏe con người", en: "Fluoride Toothpaste Protection", vi: "Kem đánh răng chứa Fluoride ngừa sâu răng", desc: "Ion F<sup>-</sup> thay thế nhóm OH<sup>-</sup> trong men răng Hydroxyapatite tạo Fluorapatite cứng chắc và chống axit vi khuẩn tốt hơn.", eq: "Ca<sub>5</sub>(PO<sub>4</sub>)<sub>3</sub>OH + F<sup>-</sup> → Ca<sub>5</sub>(PO<sub>4</sub>)<sub>3</sub>F + OH<sup>-</sup>" },
+      { cat: "health", catVi: "Sức khỏe con người", en: "Muscle Cramps & Lactic Acid", vi: "Mỏi cơ, chuột rút khi vận động cường độ cao", desc: "Khi thiếu oxi cung cấp cho cơ bắp, glucozơ phân giải yếm khí tạo axit lactic gây mỏi và co cứng cơ.", eq: "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> —(men cơ)→ 2CH<sub>3</sub>-CH(OH)-COOH" },
+      { cat: "health", catVi: "Sức khỏe con người", en: "Breathalyzer Ethanol Test", vi: "Máy đo nồng độ cồn trong hơi thở", desc: "C<sub>2</sub>H<sub>5</sub>OH trong hơi thở khử Cr<sub>2</sub>O<sub>7</sub><sup>2-</sup> (màu da cam) thành Cr<sup>3+</sup> (màu xanh lục) trong môi trường axit.", eq: "3C<sub>2</sub>H<sub>5</sub>OH + 2K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> + 8H<sub>2</sub>SO<sub>4</sub> → 3CH<sub>3</sub>COOH + 2Cr<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + 2K<sub>2</sub>SO<sub>4</sub> + 11H<sub>2</sub>O" },
+      { cat: "food", catVi: "Ăn uống & Thẩm mỹ", en: "Lemon Juice Color Change in Tea", vi: "Vắt chanh vào nước trà làm trà nhạt màu", desc: "Polyphenol (tanin) trong trà hoạt động như chất chỉ thị màu tự nhiên: gặp axit xitric trong chanh chuyển sang màu vàng sáng.", eq: "HIn<sub>(nâu sẫm)</sub> + H<sup>+</sup> ⇌ H<sub>2</sub>In<sup>+</sup><sub>(vàng sáng)</sub>" },
+      { cat: "food", catVi: "Ăn uống & Thẩm mỹ", en: "Removing Fishy Odor with Vinegar", vi: "Khử mùi tanh của cá bằng giấm ăn hoặc chanh", desc: "Mùi tanh của cá chủ yếu do các amin dễ bay hơi (như trimetylamin); axit trong giấm/chanh trung hòa amin thành muối không bay hơi.", eq: "(CH<sub>3</sub>)<sub>3</sub>N + CH<sub>3</sub>COOH → (CH<sub>3</sub>)<sub>3</sub>NH<sup>+</sup>CH<sub>3</sub>COO<sup>-</sup>" },
+      { cat: "food", catVi: "Ăn uống & Thẩm mỹ", en: "Making Tofu via Protein Coagulation", vi: "Làm đậu phụ từ sữa đậu nành bằng nước chua/thạch cao", desc: "Các ion Ca<sup>2+</sup> hoặc H<sup>+</sup> làm trung hòa điện tích và đông tụ protein thực vật trong sữa đậu nành thành khối đậu mềm.", eq: "Protein<sub>(keo)</sub> + Ca<sup>2+</sup> / H<sup>+</sup> → Kết tủa đông tụ Đậu phụ" },
+      { cat: "food", catVi: "Ăn uống & Thẩm mỹ", en: "Baking Soda Leavening in Cakes", vi: "Bột nở NaHCO<sub>3</sub> giúp bánh bông xốp", desc: "Khi nướng bánh ở nhiệt độ cao, NaHCO<sub>3</sub> phân hủy sinh ra khí CO<sub>2</sub> và hơi nước thoát ra tạo vô số lỗ xốp trong bánh.", eq: "2NaHCO<sub>3</sub> —(t°)→ Na<sub>2</sub>CO<sub>3</sub> + CO<sub>2</sub>↑ + H<sub>2</sub>O" },
+      { cat: "food", catVi: "Ăn uống & Thẩm mỹ", en: "Hair Perming & Disulfide Bonds", vi: "Uốn xoăn và duỗi thẳng tóc trong thẩm mỹ", desc: "Thuốc uốn tóc phá vỡ cầu nối đisunfua (-S-S-) của protein Keratin, định hình lại lọn tóc rồi cố định bằng chất oxi hóa nhẹ.", eq: "R-S-S-R + 2[H] → 2R-SH —(định hình + [O])→ R-S-S-R<sub>(mới)</sub>" },
+      { cat: "food", catVi: "Ăn uống & Thẩm mỹ", en: "Bentonite Clay Mask Adsorption", vi: "Mặt nạ đất sét hút dầu thừa và làm sạch lỗ chân lông", desc: "Khoáng sét Bentonite và than hoạt tính có diện tích bề mặt cực lớn và điện tích âm giúp hấp phụ bã nhờn, độc tố trên da.", eq: "Hấp phụ vật lý & trao đổi ion trên bề mặt Montmorillonite" },
+      { cat: "food", catVi: "Ăn uống & Thẩm mỹ", en: "Removing Rust with Vinegar or Lemon", vi: "Tẩy vết gỉ sắt trên kim loại bằng giấm hoặc chanh", desc: "Gỉ sắt là Fe<sub>2</sub>O<sub>3</sub>·nH<sub>2</sub>O; axit axetic (CH<sub>3</sub>COOH) hoặc axit xitric hòa tan lớp oxit này trả lại bề mặt sáng bóng.", eq: "Fe<sub>2</sub>O<sub>3</sub> + 6CH<sub>3</sub>COOH → 2Fe(CH<sub>3</sub>COO)<sub>3</sub> + 3H<sub>2</sub>O" }
+    ];
+
+    let activeLifeCat = "all";
+
+    function renderLifePhenomena() {
+      const grid = document.getElementById("everydayGrid");
+      const list = LIFE_PHENOMENA.filter(item => activeLifeCat === "all" || item.cat === activeLifeCat);
+
+      grid.innerHTML = list.map((item, idx) => `
+        <article class="cosmic-glass rounded-2xl border p-5 shadow-md hover:border-indigo-400/50 transition flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono text-indigo-300/60">Hiện tượng #${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${item.cat === 'environment' ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/30' : item.cat === 'health' ? 'bg-rose-500/20 text-rose-200 border border-rose-400/30' : 'bg-amber-500/20 text-amber-200 border border-amber-400/30'}">
+                ${item.catVi}
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white">${item.en}</h3>
+            <div class="text-xs font-semibold text-cyan-300">${item.vi}</div>
+            <p class="text-xs sm:text-sm text-indigo-100/85 leading-relaxed pt-1">${item.desc}</p>
+          </div>
+
+          <div class="bg-[#090b16]/75 p-3 rounded-xl border border-indigo-400/25 text-xs">
+            <span class="font-bold text-indigo-300 block mb-0.5">Cơ sở hóa học / Phương trình:</span>
+            <div class="font-mono text-cyan-200 font-medium leading-relaxed">${item.eq}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".life-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeLifeCat = btn.dataset.lcat;
+        document.querySelectorAll(".life-filter-btn").forEach(b => {
+          b.className = b === btn
+            ? "life-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white"
+            : "life-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#090b16]/75 text-indigo-200 border border-indigo-400/25 hover:bg-indigo-900/50";
+        });
+        renderLifePhenomena();
+      });
+    });
+
+    /* ------------------------------------------------------------
+       10. INITIALIZE ALL SECTIONS ON LOAD
+       ------------------------------------------------------------ */
+    window.addEventListener("DOMContentLoaded", () => {
+      buildPeriodicTable();
+      renderPrecipitates();
+      renderComplexes();
+      renderPolymers();
+      initChemGrid();
+      initVirtualLab();
+      renderLifePhenomena();
+    });
+  </script>
+</body>
+</html>
